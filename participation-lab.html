@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'unsafe-inline'; connect-src https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.xethub.hf.co; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Alchemy · How I showed up</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1e7;color:#293c35;font:16px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:40px 20px 70px}h1,h2,h3{font-family:Georgia,serif;line-height:1.18}h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0}h2{font-size:1.65rem}h3{font-size:1.2rem}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:#a34f38;font-weight:700}.panel{background:#fffdf7;border:1px solid #ded7c9;border-radius:14px;margin:18px 0;padding:20px}button{font:inherit;border:0;border-radius:9px;background:#365a4b;color:white;padding:12px 18px;cursor:pointer}button:disabled{opacity:.5;cursor:default}small,.muted{color:#596660}.entry{border-top:1px solid #e2ded4;padding:12px 0}summary{cursor:pointer}a{color:#365a4b}progress{width:100%}.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.bar{background:#ece9dd;padding:8px;border-radius:7px;text-align:center}.fill{background:#8da99c;height:5px;border-radius:5px;margin:6px 0}.score{font-weight:700;font-size:1.3rem}#status{overflow-wrap:anywhere}footer{font-size:.8rem;color:#596660}
+</style></head><body><main>
+<div class="eyebrow">Gnomai Lab · Experiment 03</div><h1>How I showed up</h1><p>A brief look at what caught your attention and how you joined conversations this year. An independent experiment, not the main application.</p>
+<section class="panel"><h2>1. Prepare private analysis</h2><p>The browser loads the same model as Experiment 01 (about 31.5 MB plus the runtime). Cached resources may be reused. No file is accepted until the model is ready and this page blocks network connections.</p><button id="run">Prepare private analysis</button> <button id="cancel" hidden>Cancel</button><p id="status" role="status" aria-live="polite">Ready.</p><progress id="progress" hidden></progress></section>
+<section class="panel" id="private" hidden><h2>2. Explore your comments</h2><p>Choose your original LinkedIn ZIP or Comments.csv. Only Comments.csv is read. This experiment does not save your archive or results.</p><input id="file" type="file" accept=".zip,.csv"><p id="fileStatus" role="status"></p><label for="year">Year: </label><select id="year" disabled></select> <button id="analyze" disabled>Explore my participation</button><p id="analysisStatus" role="status"></p></section>
+<section id="results" hidden><div class="panel"><h2>3. A glimpse of your year in conversation</h2><p>These are tentative matches to a small set of categories, not a personality profile. A comment may fit several categories or none. Read the original examples and decide what resonates.</p><div id="groups"></div></div><div class="panel"><h2>About this analysis</h2><div id="metrics"></div><p class="muted">The labels are predefined, not an exhaustive discovery of your interests. The lightweight model was not trained specifically to recognize conversational acts. Matches can miss context, sarcasm, negation or meaning across languages.</p></div></section>
+<footer>Experimental only · <a href="https://huggingface.co/hotchpotch/bekko-static-embedding-v1" target="_blank" rel="noopener noreferrer">Bekko model card (MIT)</a> · <a href="./">Return to The Alchemy of a Year</a>. No telemetry or archive upload by this experiment. External providers may log model resource requests during preparation.</footer>
+</main><script>
+let rows=[],allRows=[];
+const $=id=>document.getElementById(id);
+const add=(parent,tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;parent.append(e);return e};
+
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const norm=a=>{const n=Math.sqrt(dot(a,a));if(!Number.isFinite(n)||n===0)throw Error('Invalid embedding vector');return Array.from(a,x=>x/n)};
+
+const functions=[
+ ["Celebrating and encouraging",["Congratulations on your new role! I am so happy for you.","This is wonderful, keep going, proud of what you have accomplished.","¡Felicidades por tu logro! Me alegro mucho por ti, sigue adelante."]],
+ ["Offering support or appreciation",["Thank you for sharing your experience. I know how difficult that can be and I am here for you.","I really appreciate the way you explained this. Your words made me feel included.","Gracias por compartir esto, cuenta conmigo. Valoro mucho tu perspectiva."]],
+ ["Asking and exploring",["How does this work? I would love to understand more about your approach.","I wonder what would happen if we tried another way. What do you think?","¿Cómo funciona esto? Me gustaría saber más, ¿qué opinas?"]],
+ ["Sharing knowledge or resources",["Here is a link to the original article for anyone interested.","This resource or practical advice may be helpful. Here is how I did it.","Comparto este recurso y algunos consejos que pueden servir a otras personas."]],
+ ["Adding experience or perspective",["In my own experience this played out quite differently. Here is what I learned.","From my perspective, there is another important aspect to consider.","Desde mi experiencia, hay otro aspecto que vale la pena considerar."]],
+ ["Questioning or disagreeing",["I disagree with that assumption. I think we need to question the argument and consider the evidence.","I am not convinced by this claim; it overlooks an important limitation.","No estoy de acuerdo con esa afirmación; creo que hay que cuestionar esa premisa."]]
+];
+const topics=[
+ ["AI and technology",["Artificial intelligence, human judgment, software, digital tools and technology.","Inteligencia artificial, tecnología digital, automatización y herramientas tecnológicas."]],
+ ["Work and careers",["Professional life, job opportunities, employment, careers, leadership and workplace experiences.","Carrera profesional, trabajo, empleo, liderazgo y experiencias laborales."]],
+ ["Learning and education",["Education, teaching, research, mentoring, study and learning new skills.","Educación, investigación, enseñanza, mentoría y aprendizaje."]],
+ ["Community and relationships",["Human connection, belonging, friendship, community, collaboration and mutual support.","Comunidad, relaciones humanas, colaboración, amistad y apoyo mutuo."]],
+ ["Business and entrepreneurship",["Business, startup founders, markets, entrepreneurship, marketing and management.","Negocios, emprendimiento, mercados, marketing y gestión empresarial."]],
+ ["Society and culture",["Social inequality, privilege, culture, public life, inclusion and social change.","Desigualdad social, privilegio, cultura, inclusión y cambios sociales."]],
+ ["Creativity and communication",["Writing, art, storytelling, design, creative expression and communication.","Escritura, arte, narrativa, diseño, creatividad y comunicación."]],
+ ["Personal life and wellbeing",["Health, rest, personal life, family, wellbeing, time off and life experiences.","Salud, descanso, familia, vida personal, bienestar y experiencias de vida."]]
+];
+const clean=t=>t.replace(/https?:\/\/\S+/gi,' ').trim();
+function score(v,refs){return Math.max(...refs.map(a=>dot(v,a)))}
+function categorize(v,sets,threshold){return sets.map(x=>({label:x.label,score:score(v,x.refs)})).sort((a,b)=>b.score-a.score).filter((x,i,a)=>x.score>=threshold&&x.score>=a[0].score-.10).slice(0,3)}
+async function show(vectors,loadMs,inferMs){
+ const sets=async data=>{const all=await encode(data.flatMap(x=>x[1]));let n=0;return data.map(([label,examples])=>({label,refs:all.slice(n,n+=examples.length)}))};
+ const [f,t]=[await sets(functions),await sets(topics)];
+ const groups=$('groups');groups.replaceChildren();$('metrics').replaceChildren();
+ const showSection=(heading,sets,threshold,mode)=>{
+  add(groups,'h3',heading);const found=new Map(sets.map(x=>[x.label,[]]));let unmatched=0;
+  vectors.forEach((v,i)=>{
+   let matches=categorize(v,sets,threshold);
+   if(mode==='topic'&&clean(rows[i][1]).split(/\s+/).filter(Boolean).length<5)matches=[];
+   if(!matches.length)unmatched++;
+   for(const x of matches)found.get(x.label).push({i,score:x.score});
+  });
+  const selected=[...found].filter(x=>x[1].length>=2).sort((a,b)=>b[1].length-a[1].length).slice(0,4);
+  if(!selected.length)add(groups,'p','No repeated matches passed the experimental threshold. Nothing is inferred.');
+  for(const [label,items] of selected){
+   const el=add(groups,'section',undefined,'entry');add(el,'h3',label);add(el,'small',items.length+' possible matches');
+   items.sort((a,b)=>b.score-a.score);
+   for(const item of items.slice(0,2))add(el,'p',rows[item.i][1]);
+   const d=add(el,'details');add(d,'summary','See the matched comments');
+   items.forEach(({i})=>add(d,'p',rows[i][1],'entry'));
+  }
+  add(groups,'p',unmatched+' comments did not receive a match in this dimension. A match is tentative; categories can overlap.','muted');
+ };
+ showSection('What caught your attention',t,.45,'topic');
+ showSection('How you joined the conversation',f,.45,'function');
+ add($('metrics'),'p',rows.length+' comments analyzed · model preparation '+(loadMs/1000).toFixed(1)+' s.');
+ add($('metrics'),'p','Experimental similarity threshold: 0.45, with a maximum of three near-best matches per comment and at least two matches to display a category. These are heuristic choices, not validated confidence probabilities.');
+ add($('metrics'),'p','The model compares your comments to example phrases in English and Spanish. The categories may be incomplete and accuracy on real comments is not yet established. No temporal analysis.');
+ $('results').hidden=false;
+}
+const modelRoot='https://huggingface.co/hotchpotch/bekko-static-embedding-v1/resolve/c18167b/';
+const cdn='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+const spec={'Comments.csv':['Date','Message']};
+function csv(text){let out=[],row=[],field='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else quoted=false}else field+=c;}else if(c==='"'&&field===''){quoted=true}else if(c===','){row.push(field);field=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);if(row.some(Boolean))out.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field);out.push(row)}return out;}
+function parse(name,raw){let rows=csv(raw.replace(/^\uFEFF/,'')),keys=spec[name],idx=rows.findIndex(r=>keys.every(k=>r.includes(k)));if(idx<0)throw Error('Unrecognized header in '+name);let h=rows[idx],dateidx=h.indexOf(keys[0]),textidx=h.indexOf(keys[1]),result=[];for(let r of rows.slice(idx+1)){let d=parseDate(r[dateidx]);if(!d)continue;result.push({date:d,text:textidx>=0?r[textidx]||'':''})}return result}
+function parseDate(s){if(!s)return null;let m=s.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return m[1]+'-'+m[2]+'-'+m[3];let d=new Date(s);if(!Number.isNaN(d.valueOf()))return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return null}
+async function unzip(buf){let b=new Uint8Array(buf),v=new DataView(buf),end=-1;for(let p=b.length-22;p>=Math.max(0,b.length-65557);p--)if(v.getUint32(p,true)===0x06054b50&&p+22+v.getUint16(p+20,true)===b.length){end=p;break}if(end<0)throw Error('Not a standard ZIP archive');let count=v.getUint16(end+10,true),p=v.getUint32(end+16,true),files={},warnings=[];for(let i=0;i<count;i++){if(v.getUint32(p,true)!==0x02014b50)throw Error('Invalid ZIP directory');let method=v.getUint16(p+10,true),flags=v.getUint16(p+8,true),n=v.getUint32(p+20,true),size=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),ex=v.getUint16(p+30,true),co=v.getUint16(p+32,true),off=v.getUint32(p+42,true),name=new TextDecoder().decode(b.slice(p+46,p+46+nl)).split('/').pop();p+=46+nl+ex+co;if(!Object.hasOwn(spec,name))continue;try{if(flags&1||size>40*1024*1024)throw Error('Encrypted or too large');if(v.getUint32(off,true)!==0x04034b50)throw Error('Invalid entry');let start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),data=b.slice(start,start+n);let plain;if(method===0)plain=data;else if(method===8){let reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[],len=0;while(true){let {value,done}=await reader.read();if(done)break;len+=value.length;if(len>size||len>40*1024*1024){await reader.cancel();throw Error('Invalid decompressed size')}parts.push(value)}plain=new Uint8Array(len);let j=0;for(let part of parts){plain.set(part,j);j+=part.length}}else throw Error('Unsupported compression');if(plain.length!==size)throw Error('Invalid size');files[name]=parse(name,new TextDecoder().decode(plain))}catch(e){warnings.push(name+': '+e.message)}}return {files,warnings}}
+
+let runtime=null,loadMs=0,controller=null,loading=false,networkSealed=false;
+const MB=n=>(n/1000000).toFixed(1);
+async function get(url,as,signal,report){
+ const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal});if(!r.ok)throw Error('Resource unavailable: HTTP '+r.status);
+ const reader=r.body.getReader(),parts=[];let length=0;while(true){const {value,done}=await reader.read();if(done)break;parts.push(value);length+=value.length;report(length)}
+ const bytes=new Uint8Array(length);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length}
+ return as==='json'?JSON.parse(new TextDecoder().decode(bytes)):bytes.buffer;
+}
+async function encode(texts){
+ const {ort,tokenizer,session}=runtime,output=[];
+ for(let b=0;b<texts.length;b+=16){
+  const tokenRows=texts.slice(b,b+16).map(t=>Array.from(tokenizer.encode(t,{add_special_tokens:false}).ids));
+  if(tokenRows.some(r=>r.length===0||r.some(x=>!Number.isInteger(x)||x<0)))throw Error('Tokenizer returned an empty or invalid vector');
+  const width=Math.max(...tokenRows.map(r=>r.length)),ids=new BigInt64Array(tokenRows.length*width),mask=new BigInt64Array(ids.length);
+  tokenRows.forEach((r,i)=>r.forEach((x,j)=>{ids[i*width+j]=BigInt(x);mask[i*width+j]=1n}));
+  const out=await session.run({input_ids:new ort.Tensor('int64',ids,[tokenRows.length,width]),attention_mask:new ort.Tensor('int64',mask,[tokenRows.length,width])});
+  const result=out.sentence_embedding;if(!result||result.dims[0]!==tokenRows.length||result.dims[1]!==128)throw Error('Unexpected output shape');
+  for(let i=0;i<tokenRows.length;i++)output.push(norm(result.data.slice(i*128,(i+1)*128)));
+ }return output;
+}
+$('cancel').onclick=()=>{controller?.abort();$('status').textContent='Stopping preparation. If the browser is loading its runtime, close the tab to cancel immediately.'};
+$('run').onclick=async()=>{
+ if(loading||networkSealed)return;loading=true;controller=new AbortController();const signal=controller.signal;
+ $('run').disabled=true;$('cancel').hidden=false;$('progress').hidden=false;let step='Loading browser runtime';const t0=performance.now();
+ try{
+  $('status').textContent=step+'…';
+  const [ort,{Tokenizer}]=await Promise.all([import(cdn+'ort.wasm.min.mjs'),import('https://cdn.jsdelivr.net/npm/@huggingface/tokenizers@0.2.0')]);
+  if(signal.aborted)throw Error('Cancelled');
+  ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=cdn;ort.env.wasm.proxy=false;
+  step='Loading Bekko model and tokenizer';let model=0,token=0;
+  const report=()=>{$('status').textContent=step+' · '+MB(model+token)+' MB received'};
+  const [config,weights]=await Promise.all([get(modelRoot+'tokenizer.json','json',signal,n=>{token=n;report()}),get(modelRoot+'onnx/model_int8_dim128.onnx','bytes',signal,n=>{model=n;report()})]);
+  config.padding=null;config.truncation=null;config.post_processor=null;const tokenizer=new Tokenizer(config,{});
+  step='Starting CPU inference engine';$('status').textContent=step+'…';
+  const session=await ort.InferenceSession.create(weights,{executionProviders:['wasm']});runtime={ort,tokenizer,session};
+  await encode(['A synthetic warm-up sentence.']);if(signal.aborted)throw Error('Cancelled');
+  step='Blocking network connections';
+  const policy=document.createElement('meta');policy.httpEquiv='Content-Security-Policy';policy.content="default-src 'none'; connect-src 'none'; script-src 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";document.head.append(policy);
+  // Probe a previously permitted URL without personal data and require a CSP violation.
+  const verified=await new Promise(resolve=>{
+   const probe=cdn+'ort.wasm.min.mjs';const handler=e=>{if(e.effectiveDirective==='connect-src'&&e.blockedURI.startsWith('https://cdn.jsdelivr.net/')){clearTimeout(timer);document.removeEventListener('securitypolicyviolation',handler);resolve(true)}};
+   const timer=setTimeout(()=>{document.removeEventListener('securitypolicyviolation',handler);resolve(false)},2500);
+   document.addEventListener('securitypolicyviolation',handler);fetch(probe,{cache:'no-store',credentials:'omit'}).catch(()=>{});
+  });
+  if(!verified)throw Error('Could not verify network policy. Private file input remains disabled.');
+  await encode(['A second synthetic warm-up sentence.']);if(signal.aborted)throw Error('Cancelled');
+  networkSealed=true;loadMs=performance.now()-t0;$('private').hidden=false;$('status').textContent='Ready. Model loaded; network connections blocked for this page. Select your file below.';$('run').textContent='Private analysis ready';
+ }catch(e){$('status').textContent=signal.aborted?'Preparation cancelled. Reload this page to try again.':step+' failed: '+String(e?.message||e).slice(0,250)+'. Reload to retry.';controller?.abort()}
+ finally{loading=false;$('cancel').hidden=true;$('progress').hidden=true}
+};
+$('file').onchange=async()=>{
+ if(!networkSealed)return;$('file').disabled=true;$('analyze').disabled=true;$('year').disabled=true;$('results').hidden=true;allRows=[];rows=[];$('year').replaceChildren();
+ const file=$('file').files[0];if(!file){$('file').disabled=false;return}
+ try{
+ $('fileStatus').textContent='Reading your file locally…';
+ if(file.name.toLowerCase().endsWith('.zip')){const data=await unzip(await file.arrayBuffer());if(!data.files['Comments.csv'])throw Error(data.warnings.join('; ')||'Comments.csv was not found');allRows=data.files['Comments.csv']}
+ else allRows=parse('Comments.csv',await file.text());
+ allRows=allRows.filter(r=>r.text.trim()&&/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(r.date));
+ if(!allRows.length)throw Error('No dated non-empty comments found');
+ const years=[...new Set(allRows.map(r=>r.date.slice(0,4)))].sort((a,b)=>b.localeCompare(a));for(const year of years){const o=add($('year'),'option',year);o.value=year}
+ $('fileStatus').textContent=allRows.length+' non-empty dated comments found. Choose a year.';$('year').disabled=false;$('analyze').disabled=false;
+ }catch(e){$('fileStatus').textContent='Could not read comments: '+e.message}finally{$('file').disabled=false}
+};
+$('year').onchange=()=>{$('results').hidden=true};
+$('analyze').onclick=async()=>{
+ if(!networkSealed)return;
+ rows=allRows.filter(r=>r.date.startsWith($('year').value+'-')).map(r=>[r.date,r.text]);
+ if(!rows.length||rows.length>500){$('analysisStatus').textContent='This experiment supports 1–500 comments per year. No sample was taken.';return}
+ $('analyze').disabled=true;$('file').disabled=true;$('year').disabled=true;$('results').hidden=true;
+ try{
+ $('analysisStatus').textContent='Analyzing '+rows.length+' comments locally…';await new Promise(r=>setTimeout(r,25));const t=performance.now();
+ const vectors=await encode(rows.map(r=>clean(r[1])||'Shared a link to a resource.'));const elapsed=performance.now()-t;
+ await show(vectors,loadMs,elapsed);$('analysisStatus').textContent='Analysis completed. Explore your participation below.';
+ }catch(e){$('analysisStatus').textContent='Analysis could not finish: '+String(e?.message||e).slice(0,250)}
+ finally{$('analyze').disabled=false;$('file').disabled=false;$('year').disabled=false}
+};
+</script></body></html>
