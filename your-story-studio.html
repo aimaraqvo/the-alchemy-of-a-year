@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Your story · The Alchemy of a Year</title>
+<style>
+:root{--paper:#f7f4ea;--card:#fffef9;--ink:#193e34;--green:#1c493b;--rust:#a1462c;--line:#d9d7c9;--muted:#586961;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1110px,91%);margin:auto}
+header,footer,.row,.between,button,.badge,.group,.controls,.tools{display:flex;align-items:center;gap:9px}
+header,footer,.between{justify-content:space-between}
+header{min-height:76px;border-bottom:1px solid var(--line)}
+.logo{font:23px var(--serif);letter-spacing:-.8px}
+.logo svg{color:var(--rust);width:30px;height:36px}
+footer{margin-top:46px;padding:20px 0 38px;border-top:1px solid var(--line);flex-wrap:wrap}
+p,h1,h2,h3{margin:0}
+h1,h2,h3{font:normal 30px/1.12 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(60px,6vw,85px);letter-spacing:-.065em;margin:6px 0 10px}
+h1 i{color:var(--rust);font-weight:400}
+small,.light,footer{font-size:13px;color:var(--muted)}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:700;color:var(--rust)}
+button,textarea{font:inherit;color:inherit}
+button{justify-content:center;background:none;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:9px 13px;font-weight:600;font-size:13px;line-height:1.4}
+button:hover:enabled{background:#e4eadf}
+button.primary{background:var(--green);color:white}
+button.primary:hover:enabled{background:#0e3129}
+button.outline{border-color:#abae9e;background:var(--card)}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #c9813d;outline-offset:2px}
+svg{width:18px;height:18px;flex:none}
+.group{flex-wrap:wrap}
+.intro{padding:30px 0 25px;position:relative;isolation:isolate}
+.intro>p{max-width:65%;font-size:16px;color:#415b51}
+#bouquet{position:absolute;right:2%;bottom:0;height:100%;width:34%;z-index:-1;overflow:hidden}
+#bouquet svg{width:100%;height:100%;display:block}
+#source{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:12px 16px;background:#e7ebde;border-radius:10px;flex-wrap:wrap}
+#source strong{font-size:14px}
+#source small{display:block;font-size:12px}
+#source button{padding:8px 12px}
+#message{color:var(--rust);font-size:14px}
+#message:not(:empty){margin-top:12px}
+nav.steps{display:flex;gap:4px;margin:25px 0 20px;border-bottom:1px solid var(--line)}
+.steps button{border-radius:0;padding:10px 17px 13px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent}
+.steps button[aria-pressed=true]{border-color:var(--rust);color:var(--ink);font-weight:700}
+.steps button span{font:italic 18px var(--serif);color:var(--rust)}
+#paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#paths button{justify-content:start;position:relative;padding:17px;gap:14px;border:1px solid #cfcebe;background:#fcfaf3;border-radius:12px;text-align:left;font:22px/1.1 var(--serif);letter-spacing:-.03em}
+#paths small{display:block;font:12px/1.4 system-ui,sans-serif;letter-spacing:0;margin-top:5px}
+#paths button>svg:first-child{width:41px;height:43px;color:var(--rust)}
+#paths button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#e7ecdf}
+#paths button:hover{border-color:var(--green)}
+#paths button[aria-pressed=true]>svg:first-child{color:var(--green)}
+.check{position:absolute;right:12px;top:12px;background:var(--green);color:white;border-radius:50%;padding:3px}
+[aria-pressed=false] .check{display:none}
+.workspace{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:start;gap:clamp(24px,4vw,60px);margin-top:28px}
+.columnTitle{min-height:44px;flex-wrap:wrap;margin-bottom:13px}
+h2{font-size:29px}
+.tools{gap:2px;flex-wrap:wrap}
+.tools button,.controls button{padding:6px 8px;font-size:12px;gap:5px}
+.block{border:1px solid var(--line);background:var(--card);padding:15px 18px;margin-bottom:12px;border-radius:12px;position:relative}
+.block.active{border-color:#8ba193;box-shadow:0 2px 6px #1b403409}
+.block.drop{border-top:3px solid var(--rust)}
+.block .between{flex-wrap:wrap;gap:3px}
+.block .label{font-size:12px;font-weight:650;color:var(--rust);letter-spacing:.02em;padding:3px;text-align:left;justify-content:start}
+.drag{cursor:grab;display:flex;color:#768478;padding:5px 0}
+.controls{gap:0}
+.controls button{padding:6px}
+.controls button:last-child:hover{color:var(--rust);background:#ffede2}
+.controls svg,.tools svg{width:16px;height:16px}
+textarea{background:transparent;border:1px solid transparent;border-radius:4px;font:20px/1.39 var(--serif);padding:4px 5px;margin:4px -5px 0;width:calc(100% + 10px);resize:none;display:block;overflow:hidden;min-height:2em;color:#263b33}
+textarea:focus{outline:0;border-color:#9cad9d;background:#f9faf3}
+textarea:hover{border-color:#c6cec1}
+.link{padding:5px;color:var(--green);font-size:13px}
+aside{position:sticky;top:12px;min-width:0}
+.toggle{border-radius:9px;display:flex;background:#e9e7dc;padding:3px}
+.toggle button{font-size:12px;padding:5px 11px;border-radius:6px}
+.toggle [aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0001}
+#frame{width:min(100%,425px);margin:auto}
+.sheet{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;width:100%;container-type:inline-size}
+#slide .sheet{border-radius:12px;box-shadow:0 6px 14px #16332612}
+.art{position:absolute;inset:auto 0 0;z-index:-1;width:100%;height:32%;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}
+.sheetTop,.sheetFoot{position:absolute;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font:600 2.32cqw/1.3 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.sheetTop{top:6%;padding-bottom:4%;border-bottom:1px solid currentColor}
+.sheetFoot{bottom:6%;right:auto}
+.words{position:absolute;left:8%;width:84%;top:14%;height:59%;display:flex;flex-direction:column;justify-content:center}
+.quote{font:normal var(--size,8cqw)/1.14 var(--serif);letter-spacing:-.026em;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
+.sheet[data-theme="0"]{background:#174237;color:#fff5de}
+.sheet[data-theme="1"]{background:#f1dbac;color:#4b3522}
+.sheet[data-theme="2"]{background:#96432d;color:#fff7dc}
+.sheet[data-theme="3"]{background:#dfe7d5;color:#173f35}
+#pager{margin:12px 0}
+#pager button{border:1px solid #bfc5b5;border-radius:50%;padding:8px}
+#pager span{font-size:13px;font-variant-numeric:tabular-nums}
+#reading{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:10px;max-height:62vh;overflow:auto}
+#reading p{font:20px/1.5 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+#reading p+p{margin-top:18px}
+#bridge{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:12px 0 -12px}
+#shareGuide{background:#e8ebdf;border-radius:10px;padding:15px 18px}
+#shareGuide p{max-width:720px}
+.pick{display:flex;gap:10px;align-items:start;cursor:pointer;padding:3px 0 8px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;margin:1px}
+.snip{color:var(--muted);font:17px/1.4 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;max-height:7em;overflow:auto}
+#empty{border:1px dashed #9fae9e;border-radius:12px;padding:48px 24px;line-height:1.65;text-align:center}
+#actions{margin-top:12px;justify-content:center}
+#actions button{flex:1}
+#privacy{text-align:center;margin-top:12px}
+#end{margin:18px 0;flex-wrap:wrap}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 18px;font-size:14px;z-index:4;background:var(--ink);color:white;border-radius:9px;max-width:90%;width:max-content}
+#toast:empty,[hidden],#print{display:none!important}
+#measure{position:absolute;left:-10000px;top:0;visibility:hidden;width:640px}
+@media(max-width:940px){
+ #paths button{padding:15px 10px;gap:7px;font-size:20px}
+ #paths button>svg:first-child{width:28px}
+ #paths small{font-size:11px}
+ .check{right:6px;top:6px;width:14px;height:14px}
+ .workspace{gap:20px}
+ .block{padding:12px}
+ .controls{margin-left:auto}
+}
+@media(max-width:740px){
+ header{min-height:62px}
+ .logo{font-size:19px}
+ .logo svg{width:22px}
+ header .light{font-size:11px}
+ .intro{padding:24px 0 17px}
+ .intro>p{max-width:100%;font-size:14px}
+ #bouquet{width:33%;bottom:auto;top:2%;height:55%;right:0}
+ .workspace{display:flex;flex-direction:column;margin-top:19px}
+ aside{position:static;width:100%}
+ .left{width:100%}
+ #source{padding:12px}
+ #source .group{gap:6px}
+ #source button{font-size:12px;padding:8px}
+ #paths{gap:6px}
+ #paths button{font-size:17px;display:flex;flex-direction:column;align-items:start;padding:9px 6px;line-height:1.1;overflow-wrap:anywhere}
+ #paths button>svg:first-child{height:27px}
+ #paths small{display:none}
+ .steps button{font-size:14px;flex:1;padding:8px 2px;gap:4px}
+ nav.steps{margin:17px 0 14px}
+ .columnTitle{gap:4px;margin-bottom:10px}
+ h2{font-size:24px}
+ .block .label{font-size:12px}
+ .block{padding:10px 13px}
+ #shareGuide{align-items:start;flex-wrap:wrap}
+ .tools button{padding:7px}
+ .controls button{padding:8px}
+ .controls svg{width:17px;height:17px}
+ #jump{display:flex}
+ .block .between{row-gap:0}
+ textarea{font-size:18px}
+}
+@media(min-width:741px){#jump,#backTop{display:none}}
+@media(max-width:410px){h1{font-size:50px}#bouquet{height:46%}.logo{font-size:17px}#paths button{font-size:15px}.badge svg{width:14px}.tools button{padding:5px}.drag{display:none}.block .row{gap:2px}}
+@page{size:160mm 200mm;margin:0}
+@media print{
+ body{background:white;margin:0}
+ body>*:not(#print){display:none!important}
+ #print{display:block!important}
+ #print .sheet{width:160mm;height:200mm;break-after:page;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #print .sheet:last-child{break-after:auto}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="row logo"><svg viewBox="0 0 34 38" fill="none" stroke="currentColor" aria-hidden="true"><path d="M17 1Q17 17 32 19Q17 21 17 37Q17 21 2 19Q17 17 17 1Z" stroke-width="1.7"/><path d="M6 6L28 32M6 32L28 6"/><circle cx="17" cy="19" r="5" fill="currentColor"/></svg>The Alchemy of a Year</div>
+ <span class="light badge" id="private"></span>
+</header>
+<main>
+ <section class="intro">
+  <div class="kicker">Station 06 &nbsp; / &nbsp; Studio</div>
+  <h1>Your <i>story</i></h1>
+  <p>Try three ways to tell your year. Edit any passage, move it or join it to the next. Your original reflections stay intact.</p>
+  <div id="bouquet" aria-hidden="true"></div>
+ </section>
+ <section id="source">
+  <div><strong id="mode"></strong><small>Local only · Drafts last until you close or reload this page.</small></div>
+  <div class="group">
+   <button id="demo" hidden>Use example</button>
+   <button id="open" class="outline">Open backup</button><input id="file" type="file" accept=".json,application/json" hidden>
+   <button id="saved" class="primary">Use saved reflections</button>
+  </div>
+ </section>
+ <div id="message" role="alert"></div>
+ <nav class="steps" aria-label="Story stages">
+  <button id="shape"><span>01</span> Shape your story</button>
+  <button id="share"><span>02</span> Share your story</button>
+ </nav>
+ <div id="paths" role="group" aria-label="Story structure"></div>
+ <div id="bridge" hidden><button id="changeNote" class="link">+ Add a turning point</button><small>What changed between then and now?</small></div>
+ <div id="shareGuide" class="between" hidden>
+  <p>Choose what belongs in your carousel. Edit these copies freely. Only checked passages appear in the export. Nothing is posted online.</p>
+  <button id="clear" class="outline">Clear selection</button>
+ </div>
+ <div class="workspace">
+  <section class="left">
+   <div class="between columnTitle">
+    <h2 id="title">Your blocks</h2>
+    <div class="tools" id="tools"><button id="undo">Undo</button><button id="reset">Restore</button></div>
+    <button id="jump" class="outline">Preview ↓</button>
+   </div>
+   <div id="blocks"></div>
+   <div id="end" class="between"><button class="link" id="add">+ Add a block</button><button class="primary" id="next">Choose what to share →</button></div>
+   <p class="light" id="hint"></p>
+  </section>
+  <aside id="preview">
+   <div id="frame">
+    <div class="between columnTitle"><h2 id="previewTitle">Private preview</h2>
+     <div class="toggle"><button id="cards">Slides</button><button id="text">Text</button></div>
+    </div>
+    <div id="empty" hidden></div>
+    <div id="reading" hidden></div>
+    <div id="slide"></div>
+    <div id="pager" class="between"><button id="prev" aria-label="Previous slide"></button><span id="count" aria-live="polite"></span><button id="forward" aria-label="Next slide"></button></div>
+    <div id="actions" class="group"><button class="outline" id="copy">Copy text</button><button class="primary" id="pdf">Print / Save PDF</button></div>
+    <p class="light" id="privacy"></p>
+    <button id="backTop" class="link">↑ Back to blocks</button>
+   </div>
+  </aside>
+ </div>
+</main>
+<footer><span>Gnomai Lab · The Alchemy of a Year</span><span>Story studio · Independent test</span></footer>
+<div id="measure" aria-hidden="true"></div>
+<div id="print"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+ up:'M12 20V4m-7 7 7-7 7 7',down:'M12 4v16m-7-7 7 7 7-7',
+ prev:'M20 12H4m7-7-7 7 7 7',forward:'M4 12h16m-7-7 7 7-7 7',
+ remove:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6',
+ merge:'M5 4v3q0 5 7 7v6m7-16v3q0 5-7 7m-4 2 4 4 4-4',
+ drag:'M9 5v1m6-1v1M9 12v1m6-1v1M9 18v1m6-1v1',
+ undo:'M4 10h10a6 6 0 0 1 0 12h-4M10 4l-6 6 6 6',
+ reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 15v2',
+ check:'M4 12l5 5L20 6'
+};
+function icon(key){
+ return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(key==='drag'?3:2)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[key]+'"/></svg>';
+}
+$('private').innerHTML=icon('lock')+'Private studio';
+for(const key of ['undo','reset','prev','forward'])$(key).insertAdjacentHTML('afterbegin',icon(key));
+
+// Small inline botanical engravings. Only fixed drawing parameters enter the SVG.
+function engraving(cover,theme=0){
+ const dark=theme===0||theme===2;
+ const ink=cover?'#275341':dark?'#f7e8bc':'#294b3c', gold=cover?'#e4ad52':['#eda95a','#c46138','#f5c874','#d79344'][theme];
+ const paper=cover?'#f7f4ea':['#174237','#f1dbac','#96432d','#dfe7d5'][theme];
+ function leaf(x,y,a,s){
+  let veins='';
+  for(let i=1;i<=7;i++)veins+='<path d="M0 '+(-i*6)+'l'+(9*Math.sin(i*.37))+' -10 M0 '+(-i*6)+'l-'+(8*Math.sin(i*.37))+' -7" stroke-width=".7"/>';
+  return '<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><path fill="'+ink+'" d="M0 0Q-19-22 0-58Q19-27 0 0Z"/><g stroke="'+paper+'"><path d="M0 1V-54"/>'+veins+'</g></g>';
+ }
+ function flower(x,y,s,n){
+  let petals='';
+  for(let i=0;i<n;i++)petals+='<g transform="rotate('+360*i/n+')"><path fill="'+paper+'" d="M0 0C-3-11-22-32-7-39L-3-38L0-41L4-38L8-39C21-29 4-9 0 0Z"/><path stroke-width=".8" d="M0-3V-35M-2-6Q-10-25-6-33M2-6Q10-25 6-33M-2-5L-3-32M2-5L3-32"/></g>';
+  return '<g transform="translate('+x+' '+y+') rotate(13) scale('+s+')">'+petals+'<circle r="8" fill="'+gold+'"/><circle r="4" fill="'+ink+'"/></g>';
+ }
+ let rays='';
+ for(let i=0;i<44;i++)rays+='<path transform="rotate('+i*360/44+' 245 94)" d="M245 23v-'+(i%2?6:11)+'" stroke-width="1"/>';
+ return '<svg aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" fill="none" stroke="'+ink+'" stroke-width="1.6"><g transform="'+(cover?'translate(0 0)':'translate(126 6) scale(.94)')+'"><circle cx="245" cy="94" r="65" stroke="none" fill="'+gold+'"/><g stroke="'+gold+'">'+rays+'</g><path d="M35 200Q112 147 161 154T338 53 M143 205Q154 161 139 95 M205 204Q251 164 247 129 M237 207Q319 183 337 136 M160 200Q193 177 197 58"/>'+
+ leaf(81,173,-34,.94)+leaf(118,160,-66,1.03)+leaf(143,154,-64,.72)+leaf(153,181,-118,.9)+leaf(174,169,28,.95)+leaf(185,153,-25,.77)+leaf(195,119,42,.87)+leaf(231,148,80,.93)+leaf(244,153,57,.8)+leaf(273,108,5,.72)+leaf(298,90,42,.84)+leaf(296,90,84,1.1)+leaf(300,177,20,.88)+leaf(308,170,74,.86)+leaf(238,165,-24,.84)+flower(140,89,1.1,9)+flower(197,55,.57,8)+flower(248,116,.77,10)+flower(339,52,.44,7)+
+ '<path fill="'+ink+'" d="M85 50q0 13-10 14q10 0 10 14q0-14 10-14q-10 0-10-14M357 91q0 10-7 11q7 0 7 11q0-11 7-11q-7 0-7-11"/></g></svg>';
+}
+$('bouquet').innerHTML=engraving(true);
+const art=[0,1,2,3].map(t=>engraving(false,t));
+const labels={notice:'What surprised me',matter:'What I’m proud of',values:'What mattered',thread:'The thread I found',future:'What I want to cultivate',contribution:'What I want to give',change:'What changed',story:'My earlier story',extra:'In my words'};
+const paths=[
+ ['Discoveries','Start with a surprise',['notice','matter','change','thread','values','future','contribution'],'M20 3Q19 20 4 21Q19 22 20 39Q21 22 36 21Q21 20 20 3ZM32 2v10M27 7h10M7 30v8M3 34h8'],
+ ['Transformation','From experience to change',['matter','change','notice','values','thread','future','contribution'],'M4 30a7 7 0 1 0 14 0a7 7 0 1 0-14 0M13 20a8 8 0 1 0 16 0a8 8 0 1 0-16 0M20 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0'],
+ ['Meaning','Start with what matters',['values','thread','matter','notice','change','contribution','future'],'M20 37V16Q17 4 6 4Q6 16 20 18M20 27Q22 11 37 10Q36 25 20 27M20 34Q18 21 3 21Q4 34 20 34']
+];
+const example={year:2026,notes:{
+ notice:'I thought I’d spent the year working alone. Looking back, almost every project began with a conversation.',
+ matter:'In March, I opened the print studio on Saturdays. Three neighbors came the first week. By June we needed a second table.',
+ values:'I care about making it easier for someone to try a thing for the first time.',
+ thread:'I kept sharing the unfinished prints. Those were the ones people asked me about.',
+ future:'I want to keep a little space on the table for experiments.',
+ contribution:'Next year I’ll leave a chair open for someone who’s never held a carving tool.'
+}};
+let originals=[],blocks=[],year,structure=0,share=false,reading=false,page=0,pages=[],historyStack=[],dirty=false,uid=0,token=0;
+const copy=v=>JSON.parse(JSON.stringify(v));
+const number=n=>String(n).padStart(2,'0');
+const btn=(label,action,disabled=false)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;b.disabled=disabled;return b;
+};
+let timer;
+function tell(s){clearTimeout(timer);$('toast').textContent=s;timer=setTimeout(()=>$('toast').textContent='',3100)}
+function remember(){
+ historyStack.push({blocks:copy(blocks),structure});
+ if(historyStack.length>40)historyStack.shift();
+ dirty=true;$('undo').disabled=false;
+}
+function load(p,demo=false){
+ if(!Number.isInteger(p?.year)||p.year<1900||p.year>9999||!p.notes||typeof p.notes!=='object'||Array.isArray(p.notes))throw Error('Choose a private reflection backup from The Alchemy of a Year.');
+ const items=[];
+ for(const key of paths[0][2]){
+  const value=p.notes[key];
+  if(typeof value==='string'&&value.trim())items.push({id:++uid,key,text:value.trim()});
+ }
+ if(!items.length&&typeof p.notes.story==='string'&&p.notes.story.trim())items.push({id:++uid,key:'story',text:p.notes.story.trim()});
+ if(items.some(b=>b.text.length>30000))throw Error('This experiment supports up to 30,000 characters per answer.');
+ if(!items.length)throw Error('No written reflections found. Save at least one reflection in the main app first.');
+ if(dirty&&!confirm('Replace your drafts in this tab? Your original reflections will stay intact.'))return;
+ originals=items;blocks=copy(items);year=p.year;share=false;structure=0;dirty=false;reading=false;historyStack=[];
+ $('message').textContent='';$('demo').hidden=demo;
+ $('mode').textContent=(demo?'Fictional example':'Your reflections')+' · '+year;
+ render();
+}
+function error(e){$('message').textContent=e.message}
+$('demo').onclick=()=>{++token;load(example,true)};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const f=$('file').files[0];if(!f)return;
+ $('file').value='';const t=++token;
+ try{
+  if(f.size>200*1024*1024)throw Error('This backup is over 200 MB. Try your saved browser reflections instead.');
+  const o=JSON.parse(await f.text());if(t!==token)return;
+  if(o?.format==='alchemy-reflection'&&o.version===1)load(o.progress);
+  else if(!o?.format&&Array.isArray(o?.marked))load(o);
+  else throw Error('Select a private backup (.json) from The Alchemy of a Year.');
+ }catch(e){if(t===token)error(e instanceof SyntaxError?Error('Could not read this file. Choose a valid JSON backup.'):e)}
+};
+// Read only on request. Cancel creation if this browser has no reflection database.
+function savedProgress(){
+ return new Promise((resolve,reject)=>{
+  const fail=()=>reject(Error('No saved reflection available here. Use the same browser as the app or open your private JSON backup.'));
+  try{
+   const req=indexedDB.open('alchemy-of-a-year-local-v1');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onerror=req.onblocked=fail;
+   req.onsuccess=()=>{
+    const db=req.result;
+    try{
+     const get=db.transaction('reflection','readonly').objectStore('reflection').get('progress');
+     get.onsuccess=()=>get.result?resolve({year:get.result.year,notes:get.result.notes}):fail();
+     get.onerror=fail;
+    }catch{fail()}finally{db.close()}
+   };
+  }catch{fail()}
+ });
+}
+$('saved').onclick=async()=>{const t=++token;try{const p=await savedProgress();if(t===token)load(p)}catch(e){if(t===token)error(e)}};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+function arrange(k){
+ remember();structure=k;
+ const keys=paths[k][2],rank=b=>keys.includes(b.key)?keys.indexOf(b.key):keys.length;
+ blocks.sort((a,b)=>rank(a)-rank(b));
+ render();tell('Order changed. Your edits stay with each block.');
+}
+paths.forEach(([name,hint,keys,svg],i)=>{
+ const b=btn('',()=>arrange(i));b.setAttribute('aria-label','A year of '+name.toLowerCase());
+ b.innerHTML='<svg viewBox="0 0 40 42" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+svg+'"/></svg><span>'+name+'<small>'+hint+'</small></span>'+icon('check').replace('<svg ','<svg class="check" ');
+ $('paths').append(b);
+});
+function change(fn,focusId){remember();fn();render(focusId)}
+function move(from,to){
+ if(from===to||from<0||to<0||to>=blocks.length)return;
+ const id=blocks[from].id;
+ change(()=>blocks.splice(to,0,blocks.splice(from,1)[0]),id);
+ const card=$('block'+id);card.scrollIntoView({block:'nearest'});card.focus({preventScroll:true});
+}
+function resize(t){t.style.height='auto';t.style.height=(t.scrollHeight+3)+'px'}
+let dragId=null;
+function blockCard(b,i){
+ const card=document.createElement('article');card.className='block';card.id='block'+b.id;card.tabIndex=-1;
+ const head=document.createElement('div');head.className='between';
+ const wrap=document.createElement('div');wrap.className='row';
+ const label=number(i+1)+'  ·  '+labels[b.key];
+ if(!share){
+  const handle=document.createElement('span');handle.className='drag';handle.draggable=true;handle.innerHTML=icon('drag');handle.title='Drag to move this block';
+  handle.ondragstart=e=>{dragId=b.id;e.dataTransfer.setData('text/plain','block');e.dataTransfer.effectAllowed='move';e.dataTransfer.setDragImage(card,15,15)};
+  handle.ondragend=()=>{dragId=null;document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'))};
+  card.ondragover=e=>{if(dragId!==null){e.preventDefault();card.classList.add('drop')}};
+  card.ondragleave=()=>card.classList.remove('drop');
+  card.ondrop=e=>{if(dragId===null)return;e.preventDefault();card.classList.remove('drop');const from=blocks.findIndex(x=>x.id===dragId);dragId=null;move(from,i)};
+  const title=btn(label,()=>{goTo(b.id);if(innerWidth<=740)$('preview').scrollIntoView({block:'start'})});title.className='label';title.title='Preview this passage';
+  wrap.append(handle,title);head.append(wrap);
+  const controls=document.createElement('div');controls.className='controls';
+  function tool(key,name,action,off){
+   const bt=btn('',action,off);bt.title=name;bt.setAttribute('aria-label',name+' · '+label);
+   bt.innerHTML=icon(key)+(key==='merge'?' Join':'');controls.append(bt);
+  }
+  tool('up','Move up',()=>move(i,i-1),i===0);
+  tool('down','Move down',()=>move(i,i+1),i===blocks.length-1);
+  tool('merge','Join with next block',()=>{
+   const n=blocks[i+1];
+   if((b.publicText!==undefined||n.publicText!==undefined)&&!confirm('Joining resets the share copies of these two blocks. You can undo the join. Continue?'))return;
+   change(()=>{b.text=[b.text.trim(),n.text.trim()].filter(Boolean).join('\n\n');delete b.publicText;delete b.selected;blocks.splice(i+1,1)},b.id);
+   tell('Blocks joined. Edit the wording or undo.');
+  },i===blocks.length-1);
+  tool('remove','Remove block',()=>{change(()=>blocks.splice(i,1),blocks[i+1]?.id||blocks[i-1]?.id);tell('Block removed. Undo to bring it back.')},false);
+  head.append(controls);card.append(head);
+ }else{
+  const pick=document.createElement('label');pick.className='pick';
+  const box=document.createElement('input');box.type='checkbox';box.checked=!!b.selected;
+  box.onchange=()=>{
+   b.selected=box.checked;
+   if(b.selected&&b.publicText===undefined)b.publicText=b.text;
+   dirty=true;render(b.id);$('block'+b.id).querySelector('input').focus({preventScroll:true});
+  };
+  pick.append(box,label);card.append(pick);
+  if(!b.selected){
+   const snippet=document.createElement('p');snippet.className='snip';snippet.textContent=b.publicText??b.text;card.append(snippet);return card;
+  }
+ }
+ const field=share?'publicText':'text',t=document.createElement('textarea');
+ t.rows=1;t.value=b[field];t.placeholder='Add your own words…';t.setAttribute('aria-label',(share?'Share copy ':'Private block ')+label);
+ let typing=false;
+ if(share){
+  const use=btn('Replace with current private block',()=>{
+   if(confirm('Replace this share copy with the current private text?')){b.publicText=b.text;dirty=true;render(b.id)}
+  });use.className='link';use.hidden=b.publicText===b.text;card.append(use);
+ }
+ t.onfocus=()=>{typing=false;goTo(b.id)};
+ t.oninput=()=>{
+  if(!typing&&!share)remember();typing=true;dirty=true;b[field]=t.value;resize(t);if(share)card.lastChild.hidden=b.publicText===b.text;preview(b.id);
+ };
+ card.insertBefore(t,share?card.lastChild:null);
+ return card;
+}
+function render(focusId){
+ $('shape').setAttribute('aria-pressed',!share);$('share').setAttribute('aria-pressed',share);
+ $('paths').hidden=$('tools').hidden=$('end').hidden=share;
+ $('shareGuide').hidden=!share;
+ $('bridge').hidden=share||structure!==1||blocks.some(b=>b.key==='change');
+ $('title').textContent=share?'Choose passages':'Your blocks';
+ $('undo').disabled=!historyStack.length;
+ Array.from($('paths').children).forEach((b,i)=>{
+  b.setAttribute('aria-pressed',structure===i);
+  const first=paths[i][2].find(k=>blocks.some(b=>b.key===k));
+  b.querySelector('small').textContent=first===paths[i][2][0]?paths[i][1]:first?labels[first]:'Use your own words';
+ });
+ $('blocks').replaceChildren(...blocks.map(blockCard));
+ document.querySelectorAll('textarea').forEach(resize);
+ $('next').disabled=!blocks.some(b=>b.text.trim());
+ $('hint').textContent=share?'Share copies are separate. Later private edits won’t change the copies you chose.':'Each block comes from a reflection. Switching structures reorders your current blocks. Restore brings back your original answers.';
+ $('previewTitle').textContent=share?'Share preview':'Private preview';
+ $('privacy').textContent=share?'Only selected text is included. Save as PDF in the print window.':'Only you see this draft. Choose what to share in step 02.';
+ $('copy').textContent=share?'Copy selected text':'Copy private text';
+ $('pdf').hidden=!share;
+ preview(focusId,true);
+}
+$('undo').onclick=()=>{
+ const previous=historyStack.pop();if(!previous)return;
+ for(const item of previous.blocks){
+  const current=blocks.find(b=>b.id===item.id);
+  if(current&&current.publicText!==undefined){
+   item.publicText=current.publicText;item.selected=current.selected;
+  }
+ }
+ blocks=previous.blocks;structure=previous.structure;render();
+};
+$('reset').onclick=()=>{
+ if(!confirm('Restore all original reflections and clear any share copies? You can undo this.'))return;
+ change(()=>{blocks=copy(originals);structure=0});
+};
+$('changeNote').onclick=()=>{
+ const b={id:++uid,key:'change',text:''};
+ change(()=>blocks.splice(Math.min(1,blocks.length),0,b),b.id);
+ $('block'+b.id).querySelector('textarea').focus();
+};
+$('add').onclick=()=>{
+ const b={id:++uid,key:'extra',text:''};
+ change(()=>blocks.push(b),b.id);$('block'+b.id).querySelector('textarea').focus();
+};
+$('clear').onclick=()=>{blocks.forEach(b=>b.selected=false);render()};
+function step(next){
+ if(next!==share){share=next;render()}
+ document.querySelector('.steps').scrollIntoView({block:'start'});
+}
+$('shape').onclick=()=>step(false);
+$('share').onclick=$('next').onclick=()=>step(true);
+$('jump').onclick=()=>$('preview').scrollIntoView({block:'start'});
+$('backTop').onclick=()=>document.querySelector('.steps').scrollIntoView();
+
+function passages(){
+ return blocks.filter(b=>!share||b.selected).map(b=>({id:b.id,text:(share?b.publicText:b.text).trim()})).filter(b=>b.text);
+}
+function sheet(p,i,measure=false){
+ const el=document.createElement('section');el.className='sheet';el.dataset.theme=i%4;
+ el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><span>'+year+'</span></div><div class="words"><p class="quote"></p></div><div class="sheetFoot">'+number(i+1)+' / '+number(pages.length)+'</div>';
+ el.querySelector('.quote').textContent=p.text;
+ el.style.setProperty('--size',p.size+'cqw');
+ if(!measure)el.insertAdjacentHTML('beforeend','<div class="art">'+art[i%4]+'</div>');
+ return el;
+}
+// Measure typeset text, keep line breaks and split long reflections at word boundaries.
+function paginate(items){
+ if(!items.length)return [];
+ const test=sheet({text:'',size:5},0,true);
+ $('measure').replaceChildren(test);
+ const q=test.querySelector('.quote'),box=test.querySelector('.words');
+ const fits=(s,size)=>{
+  q.style.fontSize=size+'cqw';q.textContent=s;
+  return q.offsetHeight<=box.offsetHeight*.96;
+ };
+ const result=[];
+ for(const item of items){
+  let rest=item.text;
+  while(rest){
+   let size=[9.4,8,7.2,6.4,5.7,5,4.5].find(z=>rest.length<700&&fits(rest,z));
+   if(size){result.push({...item,text:rest,size});break}
+   let low=1,high=Math.min(700,rest.length);
+   while(low<high){
+    const mid=Math.ceil((low+high)/2);
+    if(fits(rest.slice(0,mid),4.5))low=mid;else high=mid-1;
+   }
+   let cut=low;
+   if(low<rest.length&&!/\s/.test(rest[low])){
+    const word=rest.slice(0,low).search(/\s+\S*$/u);
+    if(word>low*.55)cut=word;
+   }
+   if(/[\uD800-\uDBFF]/.test(rest[cut-1]))cut++;
+   result.push({id:item.id,text:rest.slice(0,cut).trimEnd(),size:4.5});
+   rest=rest.slice(cut).trimStart();
+  }
+ }
+ $('measure').replaceChildren();return result;
+}
+function goTo(id){
+ const i=pages.findIndex(p=>p.id===id);
+ if(i>=0)page=i;
+ draw();
+}
+function draw(){
+ const p=pages[page];
+ $('slide').replaceChildren(...(p&&!reading?[sheet(p,page)]:[]));
+ $('pager').hidden=reading||!p;
+ $('count').textContent=p?'Slide '+(page+1)+' of '+pages.length:'';
+ $('prev').disabled=page<=0;$('forward').disabled=page>=pages.length-1;
+ document.querySelectorAll('.block').forEach(b=>b.classList.toggle('active',b.id==='block'+p?.id));
+}
+function preview(id,reset=false){
+ $('print').replaceChildren();
+ const items=passages();pages=paginate(items);
+ page=reset?0:Math.min(page,Math.max(0,pages.length-1));
+ $('empty').hidden=!!items.length;
+ $('empty').textContent=share?'Select a passage to see your carousel.':'Add a block or restore your reflections to begin.';
+ $('reading').hidden=!reading||!items.length;
+ $('reading').replaceChildren(...items.map(x=>{const p=document.createElement('p');p.textContent=x.text;return p}));
+ $('cards').setAttribute('aria-pressed',!reading);$('text').setAttribute('aria-pressed',reading);
+ $('copy').disabled=$('pdf').disabled=!items.length;
+ $('clear').disabled=!blocks.some(b=>b.selected);
+ $('next').disabled=!blocks.some(b=>b.text.trim());
+ if(id)goTo(id);else draw();
+}
+$('cards').onclick=()=>{reading=false;preview()};
+$('text').onclick=()=>{reading=true;preview()};
+$('prev').onclick=()=>{if(page>0){page--;draw()}};
+$('forward').onclick=()=>{if(page<pages.length-1){page++;draw()}};
+$('copy').onclick=async()=>{
+ const s=passages().map(x=>x.text).join('\n\n');if(!s)return;
+ try{await navigator.clipboard.writeText(s);tell(share?'Selected text copied.':'Private text copied.')}
+ catch{
+  reading=true;preview();const range=document.createRange();range.selectNodeContents($('reading'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);tell('Text selected. Use your device’s Copy command.');
+ }
+};
+// Printing from the browser menu must also exclude the entire private editor.
+function printPages(){
+ $('print').replaceChildren();
+ if(share)$('print').append(...pages.map((p,i)=>sheet(p,i)));
+}
+window.addEventListener('beforeprint',printPages);
+window.addEventListener('afterprint',()=>$('print').replaceChildren());
+$('pdf').onclick=()=>{if(share&&pages.length){printPages();window.print()}};
+let screenWidth=innerWidth;
+window.addEventListener('resize',()=>{if(screenWidth!==innerWidth){screenWidth=innerWidth;document.querySelectorAll('textarea').forEach(resize)}});
+load(example,true);
+</script>
+</body>
+</html>
