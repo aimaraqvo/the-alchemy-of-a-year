@@ -1,8 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Your story · Thought blocks lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3efe5;color:#253c32;font:16px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:32px 20px 48px}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:clamp(2.6rem,7vw,4rem);margin:8px 0}h2{font-size:clamp(1.4rem,4vw,1.9rem);margin:8px 0 12px}h3{font-size:1.3rem;margin:6px 0 12px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.72rem;color:#596b5c}.muted{font-size:.88rem;color:#56665b}.panel{background:#fffdf6;border:1px solid #d7d0bd;border-radius:19px;padding:22px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.trace{border-radius:14px;background:#e6eadf;padding:16px;min-width:0}.trace:nth-child(2){background:#f5e8ce}.trace:nth-child(3){background:#e3eae3}.trace details{border-top:1px solid #bac6b3;padding:9px 0}.trace summary{cursor:pointer;font-size:.87rem;font-weight:550}.trace p{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif;margin:8px 0;font-size:1.05rem}.step{color:#795a3d;font-weight:600;font-size:.8rem}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}textarea{display:block;width:100%;min-height:180px;border:1px solid #aeb9a7;border-radius:11px;padding:12px;background:#fffefa;color:#253c32;font:inherit;resize:vertical}button{font:inherit;border:1px solid #335844;background:#335844;color:#fffefa;border-radius:9px;padding:9px 14px;cursor:pointer}button.secondary{background:transparent;color:#253c32;border-color:#849786}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ad6337;outline-offset:2px}input[type=file]{max-width:100%;font:inherit}[hidden]{display:none!important}@media(max-width:680px){main{padding:18px 12px}.grid{grid-template-columns:1fr}.panel{padding:16px}}
-.thoughts{display:grid;gap:14px;margin:18px 0}.thought{padding:15px;border:1px solid #bbc4b2;background:#e7eadf;border-radius:15px}.thought:nth-child(2n){background:#f4e8d1}.thought:nth-child(3n){background:#e0ebe6}.thought-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.thought-head h3{margin:0}.thought-tools{display:flex;gap:5px;flex-wrap:wrap}.thought-tools button,.next-fragment{background:#fffdf6;color:#253c32;border:1px solid #a4b39e;font-size:.8rem;padding:7px 10px}.thought-tools button:disabled,.next-fragment:disabled{opacity:.4;cursor:default}.thought-pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}.piece{background:#fffdf6;border-radius:10px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px}.piece p{font-family:Georgia,serif;line-height:1.45;font-size:1rem;overflow-wrap:anywhere;white-space:pre-wrap;margin:4px 0;flex:1}.piece .eyebrow{font-size:.65rem}.thought-clue{font-size:.78rem;color:#52634f;margin:7px 0 0}.piece mark{background:#f7e3a2;color:inherit}.next-fragment{align-self:start;margin-top:auto}@media(max-width:680px){.thought-pieces{grid-template-columns:1fr}.thought{padding:11px}}</style></head><body><main><div class="eyebrow">The Alchemy of a Year · Thought blocks lab · Station 6</div><h1>Your story</h1><p>You've revisited your year. Bring what you discovered together, in your own words.</p><p id="mode" class="muted">Illustrative example · fictional reflections.</p><details><summary>Try with your own private backup instead (optional)</summary><p class="muted">Choose your latest full private reflection JSON. This lab reads it in this tab only and does not modify your original session.</p><input id="file" type="file" accept=".json,application/json"><p id="status" role="status" class="muted"></p><button id="demo" type="button" class="secondary">Return to fictional example</button></details>
-<section class="panel"><div class="step">01 · Own your story</div><p>Explore these small combinations of your earlier reflections. Move a block or try a different combination if you wish.</p><div id="traces" class="thoughts"></div><button id="reset" type="button" class="secondary">Restore first arrangement</button><p class="muted">Shared words are clues. Other combinations are offered for exploration, not as conclusions about your year.</p><p id="blockStatus" class="muted" role="status"></p><h2><label for="story">Now that you've revisited your year, what story do you see in it?</label></h2><p class="muted">Use any of these thoughts as a starting point. There is no need to use them all.</p><textarea id="story" placeholder="Tell the story as you see it now."></textarea><div class="actions"><button id="copyPrivate" class="secondary" type="button">Copy my private story</button><button id="share" type="button">Explore sharing (optional)</button></div><p id="copyStatus" role="status" class="muted"></p></section>
+.thoughts{display:grid;gap:14px;margin:18px 0}.thought{padding:15px;border:1px solid #bbc4b2;background:#e7eadf;border-radius:15px}.thought:nth-child(2n){background:#f4e8d1}.thought:nth-child(3n){background:#e0ebe6}.thought-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.thought-head h3{margin:0}.thought-tools{display:flex;gap:5px;flex-wrap:wrap}.thought-tools button,.next-fragment{background:#fffdf6;color:#253c32;border:1px solid #a4b39e;font-size:.8rem;padding:7px 10px}.thought-tools button:disabled,.next-fragment:disabled{opacity:.4;cursor:default}.thought-pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}.piece{background:#fffdf6;border-radius:10px;padding:12px;min-width:0;display:flex;flex-direction:column;gap:5px}.piece p{font-family:Georgia,serif;line-height:1.45;font-size:1rem;overflow-wrap:anywhere;white-space:pre-wrap;margin:4px 0;flex:1}.piece .eyebrow{font-size:.65rem}.thought-clue{font-size:.78rem;color:#52634f;margin:7px 0 0}.piece mark{background:#f7e3a2;color:inherit}.next-fragment{align-self:start;margin-top:auto}@media(max-width:680px){.thought-pieces{grid-template-columns:1fr}.thought{padding:11px}}
+.draft{border-top:1px solid #d7d0bd;margin-top:22px;padding-top:20px;scroll-margin-top:12px}
+.draft h2{margin-bottom:8px}
+.draft p{margin:6px 0 14px}
+#story,#preview{font:clamp(1.08rem,2vw,1.2rem)/1.65 Georgia,serif;padding:clamp(14px,3vw,26px);overflow-wrap:anywhere}
+#story{min-height:12rem;max-height:70vh;resize:vertical;field-sizing:content}
+#preview{white-space:pre-wrap;background:#fffefa;border-radius:10px}
+#changes{padding:14px;background:#e7eadf;border-radius:12px;margin:14px 0}
+#changes summary{cursor:pointer;font-weight:600}
+a{color:#335844;text-underline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.thoughts,.thought,.piece{min-width:0}
+.thought-clue{overflow-wrap:anywhere}
+@media(max-width:480px){.actions button{width:100%}}
+</style></head><body><main><div class="eyebrow">The Alchemy of a Year · Thought blocks lab · Station 6</div><h1>Your story</h1><p>Each thought tells a part of your year. Read them together to see the story taking shape.</p><p id="mode" class="muted">Illustrative example · fictional reflections.</p><details><summary>Try with your own private backup instead (optional)</summary><p class="muted">Choose your latest full private reflection JSON. This lab reads it in this tab only and does not modify your original session.</p><input id="file" type="file" accept=".json,application/json"><p id="status" role="status" class="muted"></p><button id="demo" type="button" class="secondary">Return to fictional example</button></details>
+<section class="panel"><div class="step">01 · Own your story</div><p>Move a thought or try another reflection. Your draft below follows the order you choose. <a href="#draft">Read my draft ↓</a></p><div id="traces" class="thoughts"></div><button id="reset" type="button" class="secondary">Restore first arrangement</button><p class="muted">Shared words are clues. Other combinations are offered for exploration, not as conclusions about your year.</p><p id="blockStatus" class="muted" role="status"></p><div id="draft" class="draft">
+<h2><label for="story">Your story, in your words</label></h2>
+<p id="intro">Keep it as it is, or change anything until it feels like you.</p>
+<textarea id="story" rows="5" aria-describedby="intro draftStatus" placeholder="Write here if you wish."></textarea>
+<p id="draftStatus" class="muted" role="status"></p>
+<details hidden id="changes">
+<summary>See the version from your thoughts</summary>
+<div id="preview"></div>
+<button id="apply" type="button" class="secondary">Use this version</button>
+</details>
+<p class="muted">This draft stays in this tab. Copy it before leaving.</p>
+</div><div class="actions"><button id="copyPrivate" class="secondary" type="button">Copy my private story</button><button id="share" type="button">Explore sharing (optional)</button></div><p id="copyStatus" role="status" class="muted"></p></section>
 <section class="panel" id="publicPanel" hidden><div class="step">02 · Share your story (optional)</div><h2>Only what you choose</h2><p>Make a separate version of your story that you'd feel comfortable sharing. Nothing from your private reflections is included automatically.</p><button class="secondary" id="useStory" type="button">Use my private story as a starting point</button><p><label for="publicStory">Your shareable draft</label></p><textarea id="publicStory" placeholder="Choose what you want to share."></textarea><div class="actions"><button id="copyPublic" type="button">Copy shareable draft</button><button id="close" class="secondary" type="button">Return to my private story</button></div><p id="publicStatus" role="status" class="muted"></p><p class="muted">This experiment tests the transition to sharing, not the final carousel design. Nothing is posted to LinkedIn.</p></section>
 <footer class="muted">Separate visual experiment · No AI, external libraries, or data transmission. Drafts are not saved; copy them before leaving if you want to keep them. Normal hosting access logs may apply.</footer></main>
 <script>
@@ -19,22 +44,98 @@ function shared(a,b){return [...a.words].filter(w=>b.words.has(w))}
 function score(a,b){return shared(a,b).length}
 function model(notes){const pools=groups.map(([title,items],zone)=>items.flatMap(([key,label])=>typeof notes[key]==='string'?fragments(notes[key]).map((text,i)=>({id:key+'-'+i,zone,title,label,text,words:words(text)})):[]));const present=pools.filter(x=>x.length);if(!present.length)return {pools,blocks:[]};const pivot=present.reduce((a,b)=>a.length>=b.length?a:b);const used=new Set(),blocks=[];const best=(pool,anchors)=>pool.slice().sort((a,b)=>(anchors.reduce((n,x)=>n+score(x,b),0)-anchors.reduce((n,x)=>n+score(x,a),0))||Number(used.has(a.id))-Number(used.has(b.id)))[0];for(let i=0;i<Math.min(3,pivot.length);i++){const anchors=[pivot[i]];for(const pool of present){if(pool===pivot)continue;anchors.push(best(pool,anchors))}anchors.sort((a,b)=>a.zone-b.zone);anchors.forEach(x=>used.add(x.id));blocks.push(anchors)}return {pools,blocks}}
 let data=null,blocks=[],initial=[];
+let generated='', edited=false, sharedEdited=false, savedStory=false;
+
+// Each paragraph follows one visible block. Never infer a cause, a lesson or a transition.
+function compose(arrangement){
+  const seen=new Set(), paragraphs=[];
+  for(const items of arrangement){
+    const lines=[];
+    for(const {text} of items){
+      const value=text.trim();
+      const key=value.normalize('NFC').replace(/\s+/gu,' ').replace(/\.$/u,'');
+      if(!value || seen.has(key))continue;
+      seen.add(key);
+      const needsPeriod=/[\p{L}\p{M}\p{N})\]]$/u.test(value);
+      lines.push(needsPeriod ? value+'.' : value);
+    }
+    if(lines.length)paragraphs.push(lines.join(' '));
+  }
+  return paragraphs.join('\n\n');
+}
+
+function showDraftState(){
+  const different=edited && $('story').value!==generated;
+  const canCompare=different && !!generated;
+  $('changes').hidden=!canCompare;
+  if(!canCompare)$('changes').open=false;
+  $('preview').textContent=canCompare ? generated : '';
+  $('draftStatus').textContent=different
+    ? (savedStory?'Your previous story is here. ':'Your edits are protected. ')+'Moving thoughts will leave this text as it is.'
+    : generated ? 'Built from your thoughts in order. Repeated lines appear once.' : 'No reflections to arrange yet.';
+}
+function refreshDraft(){
+  generated=compose(blocks);
+  if(!edited){
+    $('story').value=generated;
+    $('copyStatus').textContent='';
+  }else if($('story').value===generated){
+    edited=false;
+    savedStory=false;
+  }
+  showDraftState();
+}
+$('story').oninput=()=>{
+  edited=$('story').value!==generated;
+  savedStory=false;
+  $('copyStatus').textContent='';
+  showDraftState();
+};
+$('apply').onclick=()=>{
+  if(!generated || !window.confirm('Replace the text in your private draft with the version shown above?'))return;
+  edited=savedStory=false;
+  refreshDraft();
+  $('story').focus();
+};
+$('publicStory').oninput=()=>{
+  sharedEdited=true;
+  $('publicStatus').textContent='';
+};
+
 function allShared(items){const counts=new Map();for(const p of items)for(const w of p.words)counts.set(w,(counts.get(w)||0)+1);return [...counts].filter(x=>x[1]>1).map(x=>x[0]).sort()}
 function paintText(p,text,clues){for(const part of text.split(/(\p{L}[\p{L}\p{M}’-]*)/gu)){if(clues.includes(part.normalize('NFC').toLowerCase()))p.append(el('mark',part));else p.append(document.createTextNode(part))}}
 function button(label,fn,disabled=false,cls=''){const b=el('button',label,cls);b.type='button';b.disabled=disabled;b.onclick=fn;return b}
 function move(i,delta){const j=i+delta;if(j<0||j>=blocks.length)return;[blocks[i],blocks[j]]=[blocks[j],blocks[i]];draw();$('blockStatus').textContent='Block moved.'}
 function alternatives(items,slot){const cur=items[slot],other=items.filter((_,j)=>j!==slot);return data.pools[cur.zone].filter(x=>x.id!==cur.id).sort((a,b)=>other.reduce((n,x)=>n+score(x,b),0)-other.reduce((n,x)=>n+score(x,a),0))}
 function swap(i,j){const items=blocks[i],opts=alternatives(items,j);if(!opts.length)return;const old=items[j],order=data.pools[old.zone];const k=order.findIndex(x=>x.id===old.id);const best=opts[0];const next=order[(k+1)%order.length];items[j]=next||best;draw();$('blockStatus').textContent='Reflection exchanged.'}
-function draw(){const host=$('traces');host.replaceChildren();if(!blocks.length){host.append(el('p','No earlier reflections in this backup. You can still write your story.','muted'));$('reset').disabled=true;return}$('reset').disabled=false;blocks.forEach((items,i)=>{const card=el('article',undefined,'thought'),head=el('div',undefined,'thought-head'),tools=el('div',undefined,'thought-tools');head.append(el('h3','Thought '+(i+1)),tools);tools.append(button('↑ Move up',()=>move(i,-1),i===0),button('↓ Move down',()=>move(i,1),i===blocks.length-1));card.append(head);const clues=allShared(items),grid=el('div',undefined,'thought-pieces');items.forEach((p,j)=>{const piece=el('div',undefined,'piece'),body=el('p');piece.append(el('div',p.title,'eyebrow'));paintText(body,p.text,clues);piece.append(body,button('Try another ↻',()=>swap(i,j),data.pools[p.zone].length<2,'next-fragment'));grid.append(piece)});card.append(grid,el('p',clues.length?'Shared words: '+clues.join(' · '):'A combination to explore. No shared words detected.','thought-clue'));host.append(card)})}
-function render(p){data=model(p.notes);initial=data.blocks.map(x=>x.slice());blocks=initial.map(x=>x.slice());draw();$('blockStatus').textContent='';$('story').value=typeof p.notes.story==='string'?p.notes.story:'';$('publicStory').value='';$('publicPanel').hidden=true;$('copyStatus').textContent='';$('publicStatus').textContent=''}
+function draw(){refreshDraft();const host=$('traces');host.replaceChildren();if(!blocks.length){host.append(el('p','No earlier reflections in this backup. You can still write your story.','muted'));$('reset').disabled=true;return}$('reset').disabled=false;blocks.forEach((items,i)=>{const card=el('article',undefined,'thought'),head=el('div',undefined,'thought-head'),tools=el('div',undefined,'thought-tools');head.append(el('h3','Thought '+(i+1)),tools);tools.append(button('↑ Move up',()=>move(i,-1),i===0),button('↓ Move down',()=>move(i,1),i===blocks.length-1));card.append(head);const clues=allShared(items),grid=el('div',undefined,'thought-pieces');items.forEach((p,j)=>{const piece=el('div',undefined,'piece'),body=el('p');piece.append(el('div',p.title,'eyebrow'));paintText(body,p.text,clues);piece.append(body,button('Try another ↻',()=>swap(i,j),data.pools[p.zone].length<2,'next-fragment'));grid.append(piece)});card.append(grid,el('p',clues.length?'Shared words: '+clues.join(' · '):'A combination to explore. No shared words detected.','thought-clue'));host.append(card)})}
+function render(p){
+  data=model(p.notes);
+  initial=data.blocks.map(x=>x.slice());
+  blocks=initial.map(x=>x.slice());
+  const existing=typeof p.notes.story==='string' ? p.notes.story : '';
+  $('story').value=existing;
+  savedStory=edited=!!existing.trim();
+  sharedEdited=false;
+  $('changes').open=false;
+  $('blockStatus').textContent='';
+  $('publicStory').value='';
+  $('publicPanel').hidden=true;
+  $('copyStatus').textContent='';
+  $('publicStatus').textContent='';
+  draw();
+}
 $('reset').onclick=()=>{blocks=initial.map(x=>x.slice());draw();$('blockStatus').textContent='First arrangement restored.'};
 
-let token=0;function canReplace(){return !($('story').value.trim()||$('publicStory').value.trim())||window.confirm('Switching the source will replace your current lab drafts. Continue?')}
-$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;if(!canReplace()){$('file').value='';return}const id=++token;try{if(f.size>200*1024*1024)throw Error('Backup is too large for this experiment.');const p=parseBackup(JSON.parse(await f.text()));if(id!==token)return;render(p);$('mode').textContent='Your private backup · '+p.year;$('status').textContent='Loaded locally.'}catch(e){if(id===token)$('status').textContent='Could not open backup: '+e.message}};
+let token=0;function canReplace(){return !(edited||sharedEdited)||window.confirm('Switching the source will replace your current lab drafts. Continue?')}
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;$('file').value='';const id=++token;try{if(f.size>200*1024*1024)throw Error('Backup is too large for this experiment.');const p=parseBackup(JSON.parse(await f.text()));if(id!==token||!canReplace())return;render(p);$('mode').textContent='Your private backup · '+p.year;$('status').textContent='Loaded locally.'}catch(e){if(id===token)$('status').textContent='Could not open backup: '+e.message}};
 $('demo').onclick=()=>{if(!canReplace())return;++token;$('file').value='';$('mode').textContent='Illustrative example · fictional reflections.';$('status').textContent='';render(demo)};
 $('share').onclick=()=>{$('publicPanel').hidden=false;$('publicPanel').scrollIntoView({block:'start'});$('publicStory').focus()};
 $('close').onclick=()=>{$('publicPanel').hidden=true;$('story').focus()};
-$('useStory').onclick=()=>{if($('publicStory').value.trim()&&!window.confirm('Replace your shareable draft with your private story?'))return;$('publicStory').value=$('story').value;$('publicStory').focus()};
+$('useStory').onclick=()=>{if($('publicStory').value.trim()&&!window.confirm('Replace your shareable draft with your private story?'))return;$('publicStory').value=$('story').value;sharedEdited=true;$('publicStatus').textContent='';$('publicStory').focus()};
 async function copy(id,status){const box=$(id);if(!box.value.trim()){$(status).textContent='Write something first.';return}try{await navigator.clipboard.writeText(box.value);$(status).textContent='Copied.'}catch{box.focus();box.select();$(status).textContent='Text selected. Copy it manually if needed.'}}
 $('copyPrivate').onclick=()=>copy('story','copyStatus');$('copyPublic').onclick=()=>copy('publicStory','publicStatus');render(demo);
+window.addEventListener('beforeunload',e=>{
+  if((edited&&!savedStory)||sharedEdited){e.preventDefault();e.returnValue=''}
+});
 </script></body></html>
