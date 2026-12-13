@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Your story · The Alchemy of a Year</title>
+<title>My year on LinkedIn · The Alchemy of a Year</title>
 <style>
 :root{--paper:#f7f4ea;--card:#fffef9;--ink:#193e34;--green:#1c493b;--rust:#a1462c;--line:#d9d7c9;--muted:#586961;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -46,12 +46,11 @@ svg{width:18px;height:18px;flex:none}
 #coverSettings label[for=byline]{font-size:12px;font-weight:650;color:var(--muted)}
 #byline{border:1px solid #b5beae;background:var(--card);border-radius:7px;padding:9px 12px;color:var(--ink);font:18px var(--serif);width:100%;margin:8px 0}
 #byline:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-#nameOpt{font-size:14px;cursor:pointer}
 .front .sheetTop{align-items:center}
 .front .sheetTop b{font:4cqw/1 var(--serif);color:#f2c27d}
-.coverTitle{position:absolute;top:19%;left:8%;font:16.8cqw/.96 var(--serif);letter-spacing:-.07em}
-.coverTitle i{display:block;color:#f6c36f;font-size:1.15em;letter-spacing:-.075em}
-.signature{position:absolute;left:8%;top:52%;width:84%;font:5.5cqw/1.12 var(--serif);letter-spacing:-.012em;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.coverTitle{position:absolute;top:20%;left:8%;font:16.8cqw/.96 var(--serif);letter-spacing:-.07em}
+.coverTitle i{display:block;color:#f6c36f;font-size:.88em;letter-spacing:-.06em;margin-top:1cqw;white-space:nowrap}
+.signature{position:absolute;left:8%;top:51%;width:84%;font:5.5cqw/1.12 var(--serif);letter-spacing:-.012em;overflow-wrap:anywhere;unicode-bidi:plaintext}
 .signature::before{content:"";display:block;width:11cqw;border-top:1px solid #f6c36f;margin-bottom:3cqw}
 .signature:empty{display:none}
 .front .art{height:31%;left:11%;width:100%}
@@ -59,10 +58,7 @@ svg{width:18px;height:18px;flex:none}
 #reading h3 span{display:block;font:18px/1.35 var(--serif);color:var(--rust);overflow-wrap:anywhere;margin-top:6px}
 #message{color:var(--rust);font-size:14px}
 #message:not(:empty){margin-top:12px}
-nav.steps{display:flex;gap:4px;margin:25px 0 20px;border-bottom:1px solid var(--line)}
-.steps button{border-radius:0;padding:10px 17px 13px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:3px solid transparent}
-.steps button[aria-pressed=true]{border-color:var(--rust);color:var(--ink);font-weight:700}
-.steps button span{font:italic 18px var(--serif);color:var(--rust)}
+#flow{margin:26px 0 15px}
 #paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 #paths button{justify-content:start;position:relative;padding:17px;gap:14px;border:1px solid #cfcebe;background:#fcfaf3;border-radius:12px;text-align:left;font:22px/1.1 var(--serif);letter-spacing:-.03em}
 #paths small{display:block;font:12px/1.4 system-ui,sans-serif;letter-spacing:0;margin-top:5px}
@@ -116,15 +112,11 @@ aside{position:sticky;top:12px;min-width:0}
 #reading p{font:20px/1.5 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
 #reading p+p{margin-top:18px}
 #bridge{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:12px 0 -12px}
-#shareGuide{background:#e8ebdf;border-radius:10px;padding:15px 18px}
-#shareGuide p{max-width:720px}
-.pick{display:flex;gap:10px;align-items:start;cursor:pointer;padding:3px 0 8px}
-input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;margin:1px}
-.snip{color:var(--muted);font:17px/1.4 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;max-height:7em;overflow:auto}
 #empty{border:1px dashed #9fae9e;border-radius:12px;padding:48px 24px;line-height:1.65;text-align:center}
 #actions{margin-top:12px;justify-content:center}
 #actions button{flex:1}
-#privacy{text-align:center;margin-top:12px}
+#privacy,#optional{text-align:center;margin-top:10px}
+#privacy{font-weight:600}
 #end{margin:18px 0;flex-wrap:wrap}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 18px;font-size:14px;z-index:4;background:var(--ink);color:white;border-radius:9px;max-width:90%;width:max-content}
 #toast:empty,[hidden],#print{display:none!important}
@@ -144,6 +136,8 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
  .logo svg{width:22px}
  header .light{font-size:11px}
  .intro{padding:24px 0 17px}
+ .intro .kicker{max-width:64%;line-height:1.5;letter-spacing:.11em}
+ #flow{font-size:23px;margin:19px 0 12px}
  .intro>p{max-width:100%;font-size:14px}
  #bouquet{width:33%;bottom:auto;top:2%;height:55%;right:0}
  .workspace{display:flex;flex-direction:column;margin-top:19px}
@@ -156,13 +150,10 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
  #paths button{font-size:17px;display:flex;flex-direction:column;align-items:start;padding:9px 6px;line-height:1.1;overflow-wrap:anywhere}
  #paths button>svg:first-child{height:27px}
  #paths small{display:none}
- .steps button{font-size:14px;flex:1;padding:8px 2px;gap:4px}
- nav.steps{margin:17px 0 14px}
  .columnTitle{gap:4px;margin-bottom:10px}
  h2{font-size:24px}
  .block .label{font-size:12px}
  .block{padding:10px 13px}
- #shareGuide{align-items:start;flex-wrap:wrap}
  .tools button{padding:7px}
  .controls button{padding:8px}
  .controls svg{width:17px;height:17px}
@@ -189,9 +180,9 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
 </header>
 <main>
  <section class="intro">
-  <div class="kicker">Station 06 &nbsp; / &nbsp; <span id="recapYear"></span> recap</div>
+  <div class="kicker">Station 06 &nbsp; / &nbsp; LinkedIn recap &nbsp; / &nbsp; <span id="recapYear"></span></div>
   <h1>Your <i>story</i></h1>
-  <p>Try three ways to tell your year. Edit any passage, move it or join it to the next. Your original reflections stay intact.</p>
+  <p>Try three ways to tell your year on LinkedIn. Edit, move or remove any passage. Your original reflections stay intact.</p>
   <div id="bouquet" aria-hidden="true"></div>
  </section>
  <section id="source">
@@ -203,26 +194,18 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
   </div>
  </section>
  <div id="message" role="alert"></div>
- <nav class="steps" aria-label="Story stages">
-  <button id="shape"><span>01</span> Shape your story</button>
-  <button id="share"><span>02</span> Share your story</button>
- </nav>
+ <h2 id="flow">Shape your story</h2>
  <div id="paths" role="group" aria-label="Story structure"></div>
  <div id="bridge" hidden><button id="changeNote" class="link">+ Add a turning point</button><small>What changed between then and now?</small></div>
- <div id="shareGuide" class="between" hidden>
-  <p>Choose the passages and signature for your recap. Edit the selected copies freely. Nothing is posted online.</p>
-  <button id="clear" class="outline">Clear selection</button>
- </div>
  <div class="workspace">
   <section class="left">
    <section id="coverSettings" aria-label="Personalize the cover">
     <div class="between">
      <button class="link" id="showCover" title="Preview the cover"></button>
-     <label for="byline">Your name or alias</label>
+     <label for="byline">Your name or alias (optional)</label>
     </div>
     <input id="byline" type="text" maxlength="80" placeholder="Add your name or alias" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="nameHint">
-    <p class="light" id="nameHint">Private until you choose to include it in step 02.</p>
-    <label id="nameOpt" class="row" hidden><input type="checkbox" id="sign" autocomplete="off"> Include my name on the cover and in the shared text</label>
+    <p class="light" id="nameHint">This appears on the cover and in copied text. Leave blank to omit it.</p>
    </section>
    <div class="between columnTitle">
     <h2 id="title">Your blocks</h2>
@@ -230,20 +213,21 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
     <button id="jump" class="outline">Preview ↓</button>
    </div>
    <div id="blocks"></div>
-   <div id="end" class="between"><button class="link" id="add">+ Add a block</button><button class="primary" id="next">Choose what to share →</button></div>
-   <p class="light" id="hint"></p>
+   <div id="end" class="between"><button class="link" id="add">+ Add a block</button><button class="link" id="review">View full story ↓</button></div>
+   <p class="light">Restore brings back your original answers. Undo reverses your last change.</p>
   </section>
   <aside id="preview">
    <div id="frame">
-    <div class="between columnTitle"><h2 id="previewTitle">Private preview</h2>
+    <div class="between columnTitle"><h2>Preview</h2>
      <div class="toggle"><button id="cards">Slides</button><button id="text">Text</button></div>
     </div>
     <div id="empty" hidden></div>
     <div id="reading" hidden></div>
     <div id="slide"></div>
     <div id="pager" class="between"><button id="prev" aria-label="Previous slide"></button><span id="count" aria-live="polite"></span><button id="forward" aria-label="Next slide"></button></div>
-    <div id="actions" class="group"><button class="outline" id="copy">Copy text</button><button class="primary" id="pdf">Print / Save PDF</button></div>
-    <p class="light" id="privacy"></p>
+    <p class="light" id="privacy">Your export includes every block in this preview.</p>
+    <div id="actions" class="group"><button class="outline" id="copy">Copy story</button><button class="primary" id="pdf">Save as PDF</button></div>
+    <p class="light" id="optional">Keep it for yourself or share it on LinkedIn. Nothing is posted automatically.</p>
     <button id="backTop" class="link">↑ Back to blocks</button>
    </div>
   </aside>
@@ -311,7 +295,7 @@ const example={year:2026,public:{name:'Elena Rivera'},notes:{
  future:'I want to keep a little space on the table for experiments.',
  contribution:'Next year I’ll leave a chair open for someone who’s never held a carving tool.'
 }};
-let originals=[],blocks=[],year,structure=0,share=false,reading=false,page=0,pages=[],historyStack=[],dirty=false,uid=0,token=0;
+let originals=[],blocks=[],year,structure=0,reading=false,page=0,pages=[],historyStack=[],dirty=false,uid=0,token=0;
 const copy=v=>JSON.parse(JSON.stringify(v));
 const number=n=>String(n).padStart(2,'0');
 const btn=(label,action,disabled=false)=>{
@@ -335,12 +319,11 @@ function load(p,demo=false){
  if(items.some(b=>b.text.length>30000))throw Error('This experiment supports up to 30,000 characters per answer.');
  if(!items.length)throw Error('No written reflections found. Save at least one reflection in the main app first.');
  if(dirty&&!confirm('Replace your drafts in this tab? Your original reflections will stay intact.'))return;
- originals=items;blocks=copy(items);year=p.year;share=false;structure=0;dirty=false;reading=false;historyStack=[];
- // The original field may contain a title. Treat it as a private suggestion.
+ originals=items;blocks=copy(items);year=p.year;structure=0;dirty=false;reading=false;historyStack=[];
+ // Use only the previously entered display name or title. Never infer a name from the archive.
  $('byline').value=typeof p.public?.name==='string'?p.public.name.trim().slice(0,80):'';
- $('sign').checked=false;
  $('recapYear').textContent=year;
- $('showCover').textContent='Cover · '+recapTitle();
+ $('showCover').textContent=recapTitle();
  $('message').textContent='';$('demo').hidden=demo;
  $('mode').textContent=(demo?'Fictional example':'Your reflections')+' · '+year;
  render();
@@ -405,66 +388,41 @@ function blockCard(b,i){
  const head=document.createElement('div');head.className='between';
  const wrap=document.createElement('div');wrap.className='row';
  const label=number(i+1)+'  ·  '+labels[b.key];
- if(!share){
-  const handle=document.createElement('span');handle.className='drag';handle.draggable=true;handle.innerHTML=icon('drag');handle.title='Drag to move this block';
-  handle.ondragstart=e=>{dragId=b.id;e.dataTransfer.setData('text/plain','block');e.dataTransfer.effectAllowed='move';e.dataTransfer.setDragImage(card,15,15)};
-  handle.ondragend=()=>{dragId=null;document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'))};
-  card.ondragover=e=>{if(dragId!==null){e.preventDefault();card.classList.add('drop')}};
-  card.ondragleave=()=>card.classList.remove('drop');
-  card.ondrop=e=>{if(dragId===null)return;e.preventDefault();card.classList.remove('drop');const from=blocks.findIndex(x=>x.id===dragId);dragId=null;move(from,i)};
-  const title=btn(label,()=>{goTo(b.id);if(innerWidth<=740)$('preview').scrollIntoView({block:'start'})});title.className='label';title.title='Preview this passage';
-  wrap.append(handle,title);head.append(wrap);
-  const controls=document.createElement('div');controls.className='controls';
-  function tool(key,name,action,off){
-   const bt=btn('',action,off);bt.title=name;bt.setAttribute('aria-label',name+' · '+label);
-   bt.innerHTML=icon(key)+(key==='merge'?' Join':'');controls.append(bt);
-  }
-  tool('up','Move up',()=>move(i,i-1),i===0);
-  tool('down','Move down',()=>move(i,i+1),i===blocks.length-1);
-  tool('merge','Join with next block',()=>{
-   const n=blocks[i+1];
-   if((b.publicText!==undefined||n.publicText!==undefined)&&!confirm('Joining resets the share copies of these two blocks. You can undo the join. Continue?'))return;
-   change(()=>{b.text=[b.text.trim(),n.text.trim()].filter(Boolean).join('\n\n');delete b.publicText;delete b.selected;blocks.splice(i+1,1)},b.id);
-   tell('Blocks joined. Edit the wording or undo.');
-  },i===blocks.length-1);
-  tool('remove','Remove block',()=>{change(()=>blocks.splice(i,1),blocks[i+1]?.id||blocks[i-1]?.id);tell('Block removed. Undo to bring it back.')},false);
-  head.append(controls);card.append(head);
- }else{
-  const pick=document.createElement('label');pick.className='pick';
-  const box=document.createElement('input');box.type='checkbox';box.checked=!!b.selected;
-  box.onchange=()=>{
-   b.selected=box.checked;
-   if(b.selected&&b.publicText===undefined)b.publicText=b.text;
-   dirty=true;render(pages.length?b.id:undefined);$('block'+b.id).querySelector('input').focus({preventScroll:true});
-  };
-  pick.append(box,label);card.append(pick);
-  if(!b.selected){
-   const snippet=document.createElement('p');snippet.className='snip';snippet.textContent=b.publicText??b.text;card.append(snippet);return card;
-  }
+ const handle=document.createElement('span');handle.className='drag';handle.draggable=true;handle.innerHTML=icon('drag');handle.title='Drag to move this block';
+ handle.ondragstart=e=>{dragId=b.id;e.dataTransfer.setData('text/plain','block');e.dataTransfer.effectAllowed='move';e.dataTransfer.setDragImage(card,15,15)};
+ handle.ondragend=()=>{dragId=null;document.querySelectorAll('.drop').forEach(c=>c.classList.remove('drop'))};
+ card.ondragover=e=>{if(dragId!==null){e.preventDefault();card.classList.add('drop')}};
+ card.ondragleave=()=>card.classList.remove('drop');
+ card.ondrop=e=>{if(dragId===null)return;e.preventDefault();card.classList.remove('drop');const from=blocks.findIndex(x=>x.id===dragId);dragId=null;move(from,i)};
+ const title=btn(label,()=>{goTo(b.id);if(innerWidth<=740)$('preview').scrollIntoView({block:'start'})});title.className='label';title.title='Preview this passage';
+ wrap.append(handle,title);head.append(wrap);
+ const controls=document.createElement('div');controls.className='controls';
+ function tool(key,name,action,off){
+  const bt=btn('',action,off);bt.title=name;bt.setAttribute('aria-label',name+' · '+label);
+  bt.innerHTML=icon(key)+(key==='merge'?' Join':'');controls.append(bt);
  }
- const field=share?'publicText':'text',t=document.createElement('textarea');
- t.rows=1;t.value=b[field];t.placeholder='Add your own words…';t.setAttribute('aria-label',(share?'Share copy ':'Private block ')+label);
+ tool('up','Move up',()=>move(i,i-1),i===0);
+ tool('down','Move down',()=>move(i,i+1),i===blocks.length-1);
+ tool('merge','Join with next block',()=>{
+  const n=blocks[i+1];
+  change(()=>{b.text=[b.text.trim(),n.text.trim()].filter(Boolean).join('\n\n');blocks.splice(i+1,1)},b.id);
+  tell('Blocks joined. Edit the wording or undo.');
+ },i===blocks.length-1);
+ tool('remove','Remove block',()=>{change(()=>blocks.splice(i,1),blocks[i+1]?.id||blocks[i-1]?.id);tell('Block removed. Undo to bring it back.')},false);
+ head.append(controls);card.append(head);
+ const t=document.createElement('textarea');
+ t.rows=1;t.value=b.text;t.placeholder='Add your own words…';t.setAttribute('aria-label','Story block '+label);
  let typing=false;
- if(share){
-  const use=btn('Replace with current private block',()=>{
-   if(confirm('Replace this share copy with the current private text?')){b.publicText=b.text;dirty=true;render(b.id)}
-  });use.className='link';use.hidden=b.publicText===b.text;card.append(use);
- }
  t.onfocus=()=>{typing=false;goTo(b.id)};
  t.oninput=()=>{
-  if(!typing&&!share)remember();typing=true;dirty=true;b[field]=t.value;resize(t);if(share)card.lastChild.hidden=b.publicText===b.text;preview(b.id);
+  if(!typing)remember();
+  typing=true;dirty=true;b.text=t.value;resize(t);preview(b.id);
  };
- card.insertBefore(t,share?card.lastChild:null);
+ card.append(t);
  return card;
 }
 function render(focusId){
- $('shape').setAttribute('aria-pressed',!share);$('share').setAttribute('aria-pressed',share);
- $('paths').hidden=$('tools').hidden=$('end').hidden=share;
- $('shareGuide').hidden=!share;
- $('bridge').hidden=share||structure!==1||blocks.some(b=>b.key==='change');
- $('title').textContent=share?'Choose passages':'Your blocks';
- $('nameOpt').hidden=!share;
- $('nameHint').hidden=share;
+ $('bridge').hidden=structure!==1||blocks.some(b=>b.key==='change');
  $('undo').disabled=!historyStack.length;
  Array.from($('paths').children).forEach((b,i)=>{
   b.setAttribute('aria-pressed',structure===i);
@@ -473,27 +431,15 @@ function render(focusId){
  });
  $('blocks').replaceChildren(...blocks.map(blockCard));
  document.querySelectorAll('textarea').forEach(resize);
- $('next').disabled=!blocks.some(b=>b.text.trim());
- $('hint').textContent=share?'Share copies are separate. Later private edits won’t change the copies you chose.':'Each block comes from a reflection. Switching structures reorders your current blocks. Restore brings back your original answers.';
- $('previewTitle').textContent=share?'Share preview':'Private preview';
- $('privacy').textContent=share?'Only selected text is included. Save as PDF in the print window.':'Only you see this draft. Choose what to share in step 02.';
- $('copy').textContent=share?'Copy selected text':'Copy private text';
- $('pdf').hidden=!share;
  preview(focusId,true);
 }
 $('undo').onclick=()=>{
  const previous=historyStack.pop();if(!previous)return;
- for(const item of previous.blocks){
-  const current=blocks.find(b=>b.id===item.id);
-  if(current&&current.publicText!==undefined){
-   item.publicText=current.publicText;item.selected=current.selected;
-  }
- }
  blocks=previous.blocks;structure=previous.structure;render();
 };
 $('reset').onclick=()=>{
- if(!confirm('Restore all original reflections and clear any share copies? You can undo this.'))return;
- change(()=>{blocks=copy(originals);structure=0;$('sign').checked=false});
+ if(!confirm('Restore the original reflections in this draft? You can undo this.'))return;
+ change(()=>{blocks=copy(originals);structure=0});
 };
 $('changeNote').onclick=()=>{
  const b={id:++uid,key:'change',text:''};
@@ -504,23 +450,18 @@ $('add').onclick=()=>{
  const b={id:++uid,key:'extra',text:''};
  change(()=>blocks.push(b),b.id);$('block'+b.id).querySelector('textarea').focus();
 };
-$('clear').onclick=()=>{blocks.forEach(b=>b.selected=false);$('sign').checked=false;render()};
-function step(next){
- if(next!==share){share=next;render()}
- document.querySelector('.steps').scrollIntoView({block:'start'});
-}
-$('shape').onclick=()=>step(false);
-$('share').onclick=$('next').onclick=()=>step(true);
+$('review').onclick=()=>{
+ reading=true;preview();$('reading').scrollTop=0;
+ $('preview').scrollIntoView({block:'start'});
+};
 $('jump').onclick=()=>$('preview').scrollIntoView({block:'start'});
-$('backTop').onclick=()=>document.querySelector('.steps').scrollIntoView();
+$('backTop').onclick=()=>$('flow').scrollIntoView();
 
 function passages(){
- return blocks.filter(b=>!share||b.selected).map(b=>({id:b.id,text:(share?b.publicText:b.text).trim()})).filter(b=>b.text);
+ return blocks.map(b=>({id:b.id,text:b.text.trim()})).filter(b=>b.text);
 }
-function recapTitle(){return 'My '+year+' Recap'}
-function signature(){
- return share&&!$('sign').checked?'':$('byline').value.trim();
-}
+function recapTitle(){return 'My '+year+' on LinkedIn'}
+function signature(){return $('byline').value.trim()}
 function recapText(items){
  if(!items.length)return '';
  return [[recapTitle(),signature()].filter(Boolean).join('\n'),...items.map(x=>x.text)].join('\n\n');
@@ -535,13 +476,11 @@ $('showCover').onclick=()=>{
 $('byline').onfocus=coverPreview;
 $('byline').oninput=()=>{
  dirty=true;
- if(!share||!$('byline').value.trim())$('sign').checked=false;
  coverPreview();
 };
-$('sign').onchange=()=>{dirty=true;coverPreview()};
 function cover(p){
  const el=document.createElement('section');el.className='sheet front';el.dataset.theme=0;
- el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><b aria-hidden="true">✧</b></div><div class="coverTitle">My '+year+' <i>Recap</i></div><div class="signature" dir="auto"></div><div class="sheetFoot">01 / '+number(pages.length)+'</div><div class="art">'+coverArt+'</div>';
+ el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><b aria-hidden="true">✧</b></div><div class="coverTitle">My '+year+' <i>on LinkedIn</i></div><div class="signature" dir="auto"></div><div class="sheetFoot">01 / '+number(pages.length)+'</div><div class="art">'+coverArt+'</div>';
  const name=el.querySelector('.signature');
  name.textContent=p.name;
  // Reserve enough space for long or unbroken names, also on printed pages.
@@ -606,11 +545,10 @@ function draw(){
 function preview(id,reset=false){
  $('print').replaceChildren();
  const items=passages();pages=paginate(items);
- $('sign').disabled=!$('byline').value.trim();
  if(items.length)pages.unshift({id:'cover',cover:true,name:signature()});
  page=reset?0:Math.min(page,Math.max(0,pages.length-1));
  $('empty').hidden=!!items.length;
- $('empty').textContent=share?'Select a passage to see your carousel.':'Add a block or restore your reflections to begin.';
+ $('empty').textContent='Add a block or restore your reflections to begin.';
  $('reading').hidden=!reading||!items.length;
  $('reading').replaceChildren(...items.map(x=>{const p=document.createElement('p');p.textContent=x.text;return p}));
  if(items.length){
@@ -620,8 +558,8 @@ function preview(id,reset=false){
  }
  $('cards').setAttribute('aria-pressed',!reading);$('text').setAttribute('aria-pressed',reading);
  $('copy').disabled=$('pdf').disabled=!items.length;
- $('clear').disabled=!blocks.some(b=>b.selected)&&!$('sign').checked;
- $('next').disabled=!blocks.some(b=>b.text.trim());
+ $('review').disabled=!items.length;
+ $('privacy').textContent=items.length?'Your export includes '+(items.length===1?'one block':'all '+items.length+' blocks')+' in this preview.':'';
  if(id)goTo(id);else draw();
 }
 $('cards').onclick=()=>{reading=false;preview()};
@@ -630,19 +568,19 @@ $('prev').onclick=()=>{if(page>0){page--;draw()}};
 $('forward').onclick=()=>{if(page<pages.length-1){page++;draw()}};
 $('copy').onclick=async()=>{
  const s=recapText(passages());if(!s)return;
- try{await navigator.clipboard.writeText(s);tell(share?'Selected text copied.':'Private text copied.')}
+ try{await navigator.clipboard.writeText(s);tell('Story copied. Nothing has been posted.')}
  catch{
   reading=true;preview();const range=document.createRange();range.selectNodeContents($('reading'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);tell('Text selected. Use your device’s Copy command.');
  }
 };
-// Printing from the browser menu must also exclude the entire private editor.
+// Print the exact preview, excluding source notes, editor controls and undo history.
 function printPages(){
  $('print').replaceChildren();
- if(share)$('print').append(...pages.map((p,i)=>sheet(p,i)));
+ $('print').append(...pages.map((p,i)=>sheet(p,i)));
 }
 window.addEventListener('beforeprint',printPages);
 window.addEventListener('afterprint',()=>$('print').replaceChildren());
-$('pdf').onclick=()=>{if(share&&pages.length){printPages();window.print()}};
+$('pdf').onclick=()=>{if(pages.length){printPages();window.print()}};
 let screenWidth=innerWidth;
 window.addEventListener('resize',()=>{if(screenWidth!==innerWidth){screenWidth=innerWidth;document.querySelectorAll('textarea').forEach(resize)}});
 load(example,true);
