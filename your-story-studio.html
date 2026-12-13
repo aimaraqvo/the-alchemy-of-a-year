@@ -40,6 +40,23 @@ svg{width:18px;height:18px;flex:none}
 #source strong{font-size:14px}
 #source small{display:block;font-size:12px}
 #source button{padding:8px 12px}
+#coverSettings{border-top:1px solid var(--line);padding:13px 0 17px}
+#coverSettings .between{gap:12px;flex-wrap:wrap}
+#coverSettings .link{font:22px var(--serif);padding:2px 0;letter-spacing:-.04em}
+#coverSettings label[for=byline]{font-size:12px;font-weight:650;color:var(--muted)}
+#byline{border:1px solid #b5beae;background:var(--card);border-radius:7px;padding:9px 12px;color:var(--ink);font:18px var(--serif);width:100%;margin:8px 0}
+#byline:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#nameOpt{font-size:14px;cursor:pointer}
+.front .sheetTop{align-items:center}
+.front .sheetTop b{font:4cqw/1 var(--serif);color:#f2c27d}
+.coverTitle{position:absolute;top:19%;left:8%;font:16.8cqw/.96 var(--serif);letter-spacing:-.07em}
+.coverTitle i{display:block;color:#f6c36f;font-size:1.15em;letter-spacing:-.075em}
+.signature{position:absolute;left:8%;top:52%;width:84%;font:5.5cqw/1.12 var(--serif);letter-spacing:-.012em;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.signature::before{content:"";display:block;width:11cqw;border-top:1px solid #f6c36f;margin-bottom:3cqw}
+.signature:empty{display:none}
+.front .art{height:31%;left:11%;width:100%}
+#reading h3{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px;font-size:28px}
+#reading h3 span{display:block;font:18px/1.35 var(--serif);color:var(--rust);overflow-wrap:anywhere;margin-top:6px}
 #message{color:var(--rust);font-size:14px}
 #message:not(:empty){margin-top:12px}
 nav.steps{display:flex;gap:4px;margin:25px 0 20px;border-bottom:1px solid var(--line)}
@@ -172,7 +189,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
 </header>
 <main>
  <section class="intro">
-  <div class="kicker">Station 06 &nbsp; / &nbsp; Studio</div>
+  <div class="kicker">Station 06 &nbsp; / &nbsp; <span id="recapYear"></span> recap</div>
   <h1>Your <i>story</i></h1>
   <p>Try three ways to tell your year. Edit any passage, move it or join it to the next. Your original reflections stay intact.</p>
   <div id="bouquet" aria-hidden="true"></div>
@@ -193,11 +210,20 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;
  <div id="paths" role="group" aria-label="Story structure"></div>
  <div id="bridge" hidden><button id="changeNote" class="link">+ Add a turning point</button><small>What changed between then and now?</small></div>
  <div id="shareGuide" class="between" hidden>
-  <p>Choose what belongs in your carousel. Edit these copies freely. Only checked passages appear in the export. Nothing is posted online.</p>
+  <p>Choose the passages and signature for your recap. Edit the selected copies freely. Nothing is posted online.</p>
   <button id="clear" class="outline">Clear selection</button>
  </div>
  <div class="workspace">
   <section class="left">
+   <section id="coverSettings" aria-label="Personalize the cover">
+    <div class="between">
+     <button class="link" id="showCover" title="Preview the cover"></button>
+     <label for="byline">Your name or alias</label>
+    </div>
+    <input id="byline" type="text" maxlength="80" placeholder="Add your name or alias" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="nameHint">
+    <p class="light" id="nameHint">Private until you choose to include it in step 02.</p>
+    <label id="nameOpt" class="row" hidden><input type="checkbox" id="sign" autocomplete="off"> Include my name on the cover and in the shared text</label>
+   </section>
    <div class="between columnTitle">
     <h2 id="title">Your blocks</h2>
     <div class="tools" id="tools"><button id="undo">Undo</button><button id="reset">Restore</button></div>
@@ -248,7 +274,7 @@ $('private').innerHTML=icon('lock')+'Private studio';
 for(const key of ['undo','reset','prev','forward'])$(key).insertAdjacentHTML('afterbegin',icon(key));
 
 // Small inline botanical engravings. Only fixed drawing parameters enter the SVG.
-function engraving(cover,theme=0){
+function engraving(cover,theme=0,centered=cover){
  const dark=theme===0||theme===2;
  const ink=cover?'#275341':dark?'#f7e8bc':'#294b3c', gold=cover?'#e4ad52':['#eda95a','#c46138','#f5c874','#d79344'][theme];
  const paper=cover?'#f7f4ea':['#174237','#f1dbac','#96432d','#dfe7d5'][theme];
@@ -264,11 +290,12 @@ function engraving(cover,theme=0){
  }
  let rays='';
  for(let i=0;i<44;i++)rays+='<path transform="rotate('+i*360/44+' 245 94)" d="M245 23v-'+(i%2?6:11)+'" stroke-width="1"/>';
- return '<svg aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" fill="none" stroke="'+ink+'" stroke-width="1.6"><g transform="'+(cover?'translate(0 0)':'translate(126 6) scale(.94)')+'"><circle cx="245" cy="94" r="65" stroke="none" fill="'+gold+'"/><g stroke="'+gold+'">'+rays+'</g><path d="M35 200Q112 147 161 154T338 53 M143 205Q154 161 139 95 M205 204Q251 164 247 129 M237 207Q319 183 337 136 M160 200Q193 177 197 58"/>'+
+ return '<svg aria-hidden="true" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" fill="none" stroke="'+ink+'" stroke-width="1.6"><g transform="'+(centered?'translate(0 0)':'translate(126 6) scale(.94)')+'"><circle cx="245" cy="94" r="65" stroke="none" fill="'+gold+'"/><g stroke="'+gold+'">'+rays+'</g><path d="M35 200Q112 147 161 154T338 53 M143 205Q154 161 139 95 M205 204Q251 164 247 129 M237 207Q319 183 337 136 M160 200Q193 177 197 58"/>'+
  leaf(81,173,-34,.94)+leaf(118,160,-66,1.03)+leaf(143,154,-64,.72)+leaf(153,181,-118,.9)+leaf(174,169,28,.95)+leaf(185,153,-25,.77)+leaf(195,119,42,.87)+leaf(231,148,80,.93)+leaf(244,153,57,.8)+leaf(273,108,5,.72)+leaf(298,90,42,.84)+leaf(296,90,84,1.1)+leaf(300,177,20,.88)+leaf(308,170,74,.86)+leaf(238,165,-24,.84)+flower(140,89,1.1,9)+flower(197,55,.57,8)+flower(248,116,.77,10)+flower(339,52,.44,7)+
  '<path fill="'+ink+'" d="M85 50q0 13-10 14q10 0 10 14q0-14 10-14q-10 0-10-14M357 91q0 10-7 11q7 0 7 11q0-11 7-11q-7 0-7-11"/></g></svg>';
 }
 $('bouquet').innerHTML=engraving(true);
+const coverArt=engraving(false,0,true);
 const art=[0,1,2,3].map(t=>engraving(false,t));
 const labels={notice:'What surprised me',matter:'What I’m proud of',values:'What mattered',thread:'The thread I found',future:'What I want to cultivate',contribution:'What I want to give',change:'What changed',story:'My earlier story',extra:'In my words'};
 const paths=[
@@ -276,7 +303,7 @@ const paths=[
  ['Transformation','From experience to change',['matter','change','notice','values','thread','future','contribution'],'M4 30a7 7 0 1 0 14 0a7 7 0 1 0-14 0M13 20a8 8 0 1 0 16 0a8 8 0 1 0-16 0M20 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0'],
  ['Meaning','Start with what matters',['values','thread','matter','notice','change','contribution','future'],'M20 37V16Q17 4 6 4Q6 16 20 18M20 27Q22 11 37 10Q36 25 20 27M20 34Q18 21 3 21Q4 34 20 34']
 ];
-const example={year:2026,notes:{
+const example={year:2026,public:{name:'Elena Rivera'},notes:{
  notice:'I thought I’d spent the year working alone. Looking back, almost every project began with a conversation.',
  matter:'In March, I opened the print studio on Saturdays. Three neighbors came the first week. By June we needed a second table.',
  values:'I care about making it easier for someone to try a thing for the first time.',
@@ -309,6 +336,11 @@ function load(p,demo=false){
  if(!items.length)throw Error('No written reflections found. Save at least one reflection in the main app first.');
  if(dirty&&!confirm('Replace your drafts in this tab? Your original reflections will stay intact.'))return;
  originals=items;blocks=copy(items);year=p.year;share=false;structure=0;dirty=false;reading=false;historyStack=[];
+ // The original field may contain a title. Treat it as a private suggestion.
+ $('byline').value=typeof p.public?.name==='string'?p.public.name.trim().slice(0,80):'';
+ $('sign').checked=false;
+ $('recapYear').textContent=year;
+ $('showCover').textContent='Cover · '+recapTitle();
  $('message').textContent='';$('demo').hidden=demo;
  $('mode').textContent=(demo?'Fictional example':'Your reflections')+' · '+year;
  render();
@@ -339,7 +371,7 @@ function savedProgress(){
     const db=req.result;
     try{
      const get=db.transaction('reflection','readonly').objectStore('reflection').get('progress');
-     get.onsuccess=()=>get.result?resolve({year:get.result.year,notes:get.result.notes}):fail();
+     get.onsuccess=()=>get.result?resolve({year:get.result.year,notes:get.result.notes,public:{name:get.result.public?.name}}):fail();
      get.onerror=fail;
     }catch{fail()}finally{db.close()}
    };
@@ -352,7 +384,7 @@ function arrange(k){
  remember();structure=k;
  const keys=paths[k][2],rank=b=>keys.includes(b.key)?keys.indexOf(b.key):keys.length;
  blocks.sort((a,b)=>rank(a)-rank(b));
- render();tell('Order changed. Your edits stay with each block.');
+ render(blocks.find(b=>b.text.trim())?.id);tell('Order changed. Your edits stay with each block.');
 }
 paths.forEach(([name,hint,keys,svg],i)=>{
  const b=btn('',()=>arrange(i));b.setAttribute('aria-label','A year of '+name.toLowerCase());
@@ -403,7 +435,7 @@ function blockCard(b,i){
   box.onchange=()=>{
    b.selected=box.checked;
    if(b.selected&&b.publicText===undefined)b.publicText=b.text;
-   dirty=true;render(b.id);$('block'+b.id).querySelector('input').focus({preventScroll:true});
+   dirty=true;render(pages.length?b.id:undefined);$('block'+b.id).querySelector('input').focus({preventScroll:true});
   };
   pick.append(box,label);card.append(pick);
   if(!b.selected){
@@ -431,6 +463,8 @@ function render(focusId){
  $('shareGuide').hidden=!share;
  $('bridge').hidden=share||structure!==1||blocks.some(b=>b.key==='change');
  $('title').textContent=share?'Choose passages':'Your blocks';
+ $('nameOpt').hidden=!share;
+ $('nameHint').hidden=share;
  $('undo').disabled=!historyStack.length;
  Array.from($('paths').children).forEach((b,i)=>{
   b.setAttribute('aria-pressed',structure===i);
@@ -459,7 +493,7 @@ $('undo').onclick=()=>{
 };
 $('reset').onclick=()=>{
  if(!confirm('Restore all original reflections and clear any share copies? You can undo this.'))return;
- change(()=>{blocks=copy(originals);structure=0});
+ change(()=>{blocks=copy(originals);structure=0;$('sign').checked=false});
 };
 $('changeNote').onclick=()=>{
  const b={id:++uid,key:'change',text:''};
@@ -470,7 +504,7 @@ $('add').onclick=()=>{
  const b={id:++uid,key:'extra',text:''};
  change(()=>blocks.push(b),b.id);$('block'+b.id).querySelector('textarea').focus();
 };
-$('clear').onclick=()=>{blocks.forEach(b=>b.selected=false);render()};
+$('clear').onclick=()=>{blocks.forEach(b=>b.selected=false);$('sign').checked=false;render()};
 function step(next){
  if(next!==share){share=next;render()}
  document.querySelector('.steps').scrollIntoView({block:'start'});
@@ -483,7 +517,39 @@ $('backTop').onclick=()=>document.querySelector('.steps').scrollIntoView();
 function passages(){
  return blocks.filter(b=>!share||b.selected).map(b=>({id:b.id,text:(share?b.publicText:b.text).trim()})).filter(b=>b.text);
 }
+function recapTitle(){return 'My '+year+' Recap'}
+function signature(){
+ return share&&!$('sign').checked?'':$('byline').value.trim();
+}
+function recapText(items){
+ if(!items.length)return '';
+ return [[recapTitle(),signature()].filter(Boolean).join('\n'),...items.map(x=>x.text)].join('\n\n');
+}
+function coverPreview(){
+ page=0;preview();
+ if(reading)$('reading').scrollTop=0;
+}
+$('showCover').onclick=()=>{
+ reading=false;coverPreview();$('preview').scrollIntoView({block:'nearest'});
+};
+$('byline').onfocus=coverPreview;
+$('byline').oninput=()=>{
+ dirty=true;
+ if(!share||!$('byline').value.trim())$('sign').checked=false;
+ coverPreview();
+};
+$('sign').onchange=()=>{dirty=true;coverPreview()};
+function cover(p){
+ const el=document.createElement('section');el.className='sheet front';el.dataset.theme=0;
+ el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><b aria-hidden="true">✧</b></div><div class="coverTitle">My '+year+' <i>Recap</i></div><div class="signature" dir="auto"></div><div class="sheetFoot">01 / '+number(pages.length)+'</div><div class="art">'+coverArt+'</div>';
+ const name=el.querySelector('.signature');
+ name.textContent=p.name;
+ // Reserve enough space for long or unbroken names, also on printed pages.
+ name.style.fontSize=(p.name.length>60?3.1:p.name.length>38?3.7:p.name.length>25?4.4:5.5)+'cqw';
+ return el;
+}
 function sheet(p,i,measure=false){
+ if(p.cover)return cover(p);
  const el=document.createElement('section');el.className='sheet';el.dataset.theme=i%4;
  el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><span>'+year+'</span></div><div class="words"><p class="quote"></p></div><div class="sheetFoot">'+number(i+1)+' / '+number(pages.length)+'</div>';
  el.querySelector('.quote').textContent=p.text;
@@ -533,21 +599,28 @@ function draw(){
  const p=pages[page];
  $('slide').replaceChildren(...(p&&!reading?[sheet(p,page)]:[]));
  $('pager').hidden=reading||!p;
- $('count').textContent=p?'Slide '+(page+1)+' of '+pages.length:'';
+ $('count').textContent=p?(p.cover?'Cover · ':'Slide ')+(page+1)+' of '+pages.length:'';
  $('prev').disabled=page<=0;$('forward').disabled=page>=pages.length-1;
  document.querySelectorAll('.block').forEach(b=>b.classList.toggle('active',b.id==='block'+p?.id));
 }
 function preview(id,reset=false){
  $('print').replaceChildren();
  const items=passages();pages=paginate(items);
+ $('sign').disabled=!$('byline').value.trim();
+ if(items.length)pages.unshift({id:'cover',cover:true,name:signature()});
  page=reset?0:Math.min(page,Math.max(0,pages.length-1));
  $('empty').hidden=!!items.length;
  $('empty').textContent=share?'Select a passage to see your carousel.':'Add a block or restore your reflections to begin.';
  $('reading').hidden=!reading||!items.length;
  $('reading').replaceChildren(...items.map(x=>{const p=document.createElement('p');p.textContent=x.text;return p}));
+ if(items.length){
+  const heading=document.createElement('h3');heading.textContent=recapTitle();
+  if(signature()){const name=document.createElement('span');name.textContent=signature();heading.append(name)}
+  $('reading').prepend(heading);
+ }
  $('cards').setAttribute('aria-pressed',!reading);$('text').setAttribute('aria-pressed',reading);
  $('copy').disabled=$('pdf').disabled=!items.length;
- $('clear').disabled=!blocks.some(b=>b.selected);
+ $('clear').disabled=!blocks.some(b=>b.selected)&&!$('sign').checked;
  $('next').disabled=!blocks.some(b=>b.text.trim());
  if(id)goTo(id);else draw();
 }
@@ -556,7 +629,7 @@ $('text').onclick=()=>{reading=true;preview()};
 $('prev').onclick=()=>{if(page>0){page--;draw()}};
 $('forward').onclick=()=>{if(page<pages.length-1){page++;draw()}};
 $('copy').onclick=async()=>{
- const s=passages().map(x=>x.text).join('\n\n');if(!s)return;
+ const s=recapText(passages());if(!s)return;
  try{await navigator.clipboard.writeText(s);tell(share?'Selected text copied.':'Private text copied.')}
  catch{
   reading=true;preview();const range=document.createRange();range.selectNodeContents($('reading'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);tell('Text selected. Use your device’s Copy command.');
