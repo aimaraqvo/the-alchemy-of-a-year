@@ -1880,7 +1880,7 @@ function closingCard(p){
  const message=el.querySelector('.closingMessage');message.textContent=p.message;
  el.style.setProperty('--message-size',(p.message.length>85?3.9:p.message.length>65?4.5:p.message.length>45?5.2:6.3)+'cqw');
  el.querySelector('.closingYear').textContent=String(year+1);
- const sign=p.name?pick('With love, ','Con cariño, ')+p.name:'';
+ const sign=p.name||'';
  el.querySelector('.closingName').textContent=sign;
  el.style.setProperty('--name-size',(sign.length>70?2.3:sign.length>45?3.3:sign.length>30?3.8:4.6)+'cqw');
  return el;
