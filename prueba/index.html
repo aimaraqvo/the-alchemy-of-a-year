@@ -666,6 +666,7 @@ aside{position:sticky;top:12px;min-width:0}
 #closingMessage{width:100%;border:1px solid #b5beae;background:var(--card);border-radius:7px;padding:9px 12px;color:var(--ink);font:16px/1.4 var(--serif);margin:8px 0}
 .closing .cardBorder{position:absolute;inset:4.5%;border:1px solid var(--accent);opacity:.7;pointer-events:none}
 .closing .closingArt{position:absolute;top:8%;left:13%;width:74%;height:34%;display:block}
+:host([data-look=horizon]) .closing{--closingSun:#d74730}
 .closing .closingWords{position:absolute;left:10%;right:10%;top:43%;height:23%;display:flex;align-items:center;justify-content:center;text-align:center}
 .closing .closingMessage{margin:0;font:italic var(--message-size,6.3cqw)/1.15 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:100%}
 .closing .closingYear{position:absolute;top:67%;left:8%;right:8%;text-align:center;font:12cqw/1 var(--serif);letter-spacing:-.045em;color:var(--accent)}
@@ -1875,7 +1876,7 @@ $('closingMessage').oninput=()=>{closingCustom=$('closingMessage').value;modifie
 function closingCard(p){
  const el=document.createElement('section');el.className='sheet closing';el.dataset.theme=0;
  // Reuse the exact bird and sunrise geometry from station six, recolored by the selected palette.
- el.innerHTML='<div class="cardBorder" aria-hidden="true"></div><svg class="closingArt" viewBox="0 0 640 250" aria-hidden="true"><g><circle cx="483" cy="114" r="103" fill="var(--sunInk)"/><circle cx="483" cy="114" r="111" fill="none" stroke="var(--accent)" stroke-width="1.7"/></g><path d="M12 197C75 205 115 166 146 191S222 225 271 181" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><g transform="translate(69 -4) scale(1.07)">'+cutBird()+'</g><g stroke="var(--accent)" fill="none" stroke-width="2" stroke-linecap="round"><path d="M130 43v14m-7-7h14M410 24v14m-7-7h14M592 52v12m-6-6h12M73 136v12m-6-6h12"/></g></svg><div class="closingWords"><p class="closingMessage" dir="auto"></p></div><div class="closingYear"></div><div class="closingName" dir="auto"></div><div class="closingBrand">The Alchemy of a Year</div>';
+ el.innerHTML='<div class="cardBorder" aria-hidden="true"></div><svg class="closingArt" viewBox="0 0 640 250" aria-hidden="true"><g><circle cx="483" cy="114" r="103" fill="var(--closingSun,var(--sunInk))"/><circle cx="483" cy="114" r="111" fill="none" stroke="var(--accent)" stroke-width="1.7"/></g><path d="M12 197C75 205 115 166 146 191S222 225 271 181" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><g transform="translate(69 -4) scale(1.07)">'+cutBird()+'</g><g stroke="var(--accent)" fill="none" stroke-width="2" stroke-linecap="round"><path d="M130 43v14m-7-7h14M410 24v14m-7-7h14M592 52v12m-6-6h12M73 136v12m-6-6h12"/></g></svg><div class="closingWords"><p class="closingMessage" dir="auto"></p></div><div class="closingYear"></div><div class="closingName" dir="auto"></div><div class="closingBrand">The Alchemy of a Year</div>';
  const message=el.querySelector('.closingMessage');message.textContent=p.message;
  el.style.setProperty('--message-size',(p.message.length>85?3.9:p.message.length>65?4.5:p.message.length>45?5.2:6.3)+'cqw');
  el.querySelector('.closingYear').textContent=String(year+1);
