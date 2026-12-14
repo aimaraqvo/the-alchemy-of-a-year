@@ -677,6 +677,29 @@ aside{position:sticky;top:12px;min-width:0}
   .intro>p{margin-top:18px}
  }
 }
+
+#feedback{display:grid;grid-template-columns:clamp(148px,19vw,208px) minmax(0,540px);justify-content:center;align-items:center;gap:clamp(24px,4vw,56px);margin:40px 0 0;padding:40px 0 24px;border-block:1px solid #bda17280;scroll-margin:20px}
+#feedback h2{font-size:clamp(29px,3vw,38px);text-wrap:balance}
+#feedback p{margin:10px 0 0;text-wrap:pretty}
+#feedback p+p{margin-top:5px}
+#feedback .letter{width:100%;height:auto;display:block;overflow:visible}
+#feedback .note,#feedback .folds{transition:transform .65s cubic-bezier(.23,.74,.26,1);transform-origin:100px 94px}
+#feedback:is(:hover,:focus-within,:has(details[open])) .note{transform:translateY(-13px) rotate(4deg)}
+#feedback:is(:hover,:focus-within,:has(details[open])) .folds{transform:translateY(-3px) rotate(3deg)}
+#feedback summary{cursor:pointer;display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:15px;font-weight:650;color:#903b18;list-style:none;text-decoration:underline;text-decoration-color:#cf8b37;text-decoration-thickness:1.5px;text-underline-offset:5px;margin:6px 0 0}
+#feedback summary::-webkit-details-marker{display:none}
+#feedback summary:is(:hover,:focus-visible){color:#692508;text-decoration-color:currentColor}
+#feedback summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+#feedback .light{margin-top:1px;color:#526259}
+#feedback .test-note{font-size:14px;padding:5px 0 5px 12px;border-left:2px solid #d79725;margin:4px 0 12px}
+@media(max-width:650px){
+ #feedback{grid-template-columns:1fr;text-align:center;gap:12px;margin-top:24px;padding:24px 0}
+ #feedback .letter{width:120px;margin:auto}
+ #feedback p{font-size:14px;max-width:43ch;margin-inline:auto;text-wrap:balance}
+ #feedback .light{font-size:13px}
+ #feedback .test-note{border:none;padding:0}
+}
+@media(prefers-reduced-motion:reduce){#feedback .note,#feedback .folds{transition:none;transform:none!important}}
 </style><div id="editor">
  <section class="intro">
   <div class="kicker"><span>Station 06</span> &nbsp; / &nbsp; <span>LinkedIn recap</span> &nbsp; / &nbsp; <span id="recapYear"></span></div>
@@ -732,6 +755,52 @@ aside{position:sticky;top:12px;min-width:0}
   </aside>
  </div>
 
+
+ <section id="feedback" aria-labelledby="feedbackTitle">
+  <svg class="letter" viewBox="0 0 200 180" fill="none" aria-hidden="true" focusable="false">
+   <defs>
+    <linearGradient id="paperFold" x2=".8" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#ffe8b4"/></linearGradient>
+    <linearGradient id="mailFold" x2=".45" y2="1"><stop stop-color="#42815d"/><stop offset="1" stop-color="#074534"/></linearGradient>
+   </defs>
+   <ellipse cx="102" cy="161" rx="67" ry="4" fill="#85511e" opacity=".11"/>
+   <g class="folds">
+    <g transform="rotate(-9 100 98)">
+     <path fill="#eaa82f" d="M23 68 96 16Q100 13 104 16L177 68 101 127Z"/>
+     <path fill="#b45e1d" d="M23 68H177L100 128Z"/>
+     <path d="M30 68 100 21 170 68" stroke="#ffe19c" stroke-width="1.4"/>
+     <g class="note">
+      <path d="M39 42H145L161 58V131H39Z" fill="url(#paperFold)" stroke="#d99b46" stroke-width=".8"/>
+      <path d="M145 42V59L161 58Z" fill="#f4ca75"/>
+      <path d="M55 61H103M55 69H94M55 77H110M55 85H97" stroke="#628369" stroke-width="1.7" stroke-linecap="round"/>
+      <path fill="#327251" d="M114 89Q114 66 140 58 138 81 114 89Z"/>
+      <path fill="#0d4936" d="M114 89 140 58Q138 81 114 89Z"/>
+      <path d="M107 97 132 68" stroke="#dba447" stroke-width="1.2"/>
+     </g>
+     <path fill="#357657" d="M23 68 108 121 23 154Z"/>
+     <path fill="#165641" d="M177 68 91 121 177 154Z"/>
+     <path fill="#083e30" d="M23 154 98 98 177 154Z"/>
+     <path fill="url(#mailFold)" d="M23 154 100 102 177 154Z"/>
+     <path fill="#14553e" d="M23 154 100 102 86 154Z"/>
+     <path d="M23 68 88 110M112 110 177 68M23 154 100 102 177 154" stroke="#e4c377" stroke-width="1.2"/>
+     <circle cx="100" cy="114" r="12" fill="#104331"/>
+     <circle cx="100" cy="112" r="11" fill="#e4a72d"/>
+     <circle cx="100" cy="112" r="8" stroke="#ffe3a1"/>
+     <path fill="#ffe5a4" d="M100 105 104 112 100 119 96 112Z"/>
+     <path fill="#ba681d" d="M100 105 104 112 100 119Z"/>
+    </g>
+   </g>
+  </svg>
+  <div>
+   <h2 id="feedbackTitle">Every story helps us grow.</h2>
+   <p><span>How was your journey through</span> <i>The Alchemy of a Year</i><span>? Was there something you loved, something you missed, or something you would change?</span></p>
+   <p>We'd love to hear from you.</p>
+   <details>
+    <summary>Share your thoughts<svg fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></summary>
+    <p class="test-note">Preview only. Email feedback is not enabled yet.</p>
+   </details>
+   <p class="light">Only what you choose to share will reach us.</p>
+  </div>
+ </section>
 </div><div id="measure" aria-hidden="true"></div>
 <div id="print"></div>
 <div id="toast" role="status"></div>
@@ -741,7 +810,7 @@ aside{position:sticky;top:12px;min-width:0}
 const startLanguage=new URLSearchParams(location.search).get('lang');
 let lang=['en','es'].includes(startLanguage)?startLanguage:'es';
 const pick=(en,es)=>lang==='es'?es:en, uiWords=[];
-const copyES={"Private and local.":"Privado y local.","Your archive and reflections stay on this device.":"Tu archivo y tus reflexiones se quedan en este dispositivo.","Free to use, with no account and no AI.":"Gratis, sin cuenta y sin IA.","Language": "Idioma", "Privacy": "Privacidad", "Close": "Cerrar", "Home": "Inicio", "Your privacy": "Tu privacidad", "The app opens your ZIP in this browser. It reads posts, comments, reactions and connection dates. It skips messages and ignores contact names and email fields.": "La app abre tu ZIP en este navegador. Lee publicaciones, comentarios, reacciones y fechas de conexión. Omite los mensajes y descarta los campos de nombres y correos de tus contactos.", "Your archive and writing stay on this device. The app uses no AI or analytics. The hosting service may record visits. The LinkedIn help link opens an external site.": "Tu archivo y tus textos permanecen en este dispositivo. La app funciona sin IA ni analítica. El servicio que la aloja puede registrar las visitas. El enlace de ayuda abre LinkedIn en otra pestaña.", "Saving is off by default. Anyone with access to this browser profile could open a saved reflection. Keep your ZIP and backup private. Only share the finished PDF if you choose to.": "El guardado está desactivado por defecto. Quien use este perfil del navegador podría abrir una reflexión guardada. Mantén en privado tu ZIP y tu copia de seguridad. Si quieres compartir tu historia, usa el PDF final.", "Your PDF includes only your preview. Check it before sharing. Nothing is posted automatically.": "El PDF solo incluye la vista previa. Revísala antes de compartirlo. Nada se publica automáticamente.", "You lived a whole year.": "Viviste un año entero.", "Pieces of it found their way onto LinkedIn.": "Una parte de ese año llegó a LinkedIn.", "Somewhere between your posts and comments, there’s a story waiting to be told.": "Entre tus publicaciones y comentarios, hay una historia que espera ser contada.", "Begin my reflection →": "Comenzar mi reflexión →", "Explore an example": "Explorar un ejemplo", "← Back": "← Volver", "Welcome back.": "Qué bueno tenerte de vuelta.", "Continue my reflection": "Retomar mi reflexión", "Delete saved reflection": "Eliminar reflexión guardada", "Let’s find": "Busquemos", "your traces": "tus huellas", "Your LinkedIn archive holds pieces of your year. Let’s bring them together and see what you discover.": "Tu archivo de LinkedIn guarda fragmentos de tu año. Reunámoslos para ver qué descubres.", "Your archive opens on your device.": "Tu archivo se abre en tu dispositivo.", "It’s never sent to a server.": "No se envía a ningún servidor.", "Choose my LinkedIn archive (.zip)": "Elegir mi archivo de LinkedIn (.zip)", "Don’t have your archive yet?": "¿Aún no tienes tu archivo?", "Show me how to get it →": "Cómo conseguirlo →", "Saving & backups": "Guardado y copias", "Save my progress automatically on this browser": "Guardar mi progreso automáticamente en este navegador", "On shared devices leave this off. Private backups contain your notes and archive data.": "Desactiva esta opción en dispositivos compartidos. Las copias contienen tus notas y datos del archivo.", "Restore a private backup (.json)": "Restaurar una copia privada (.json)", "How to get your ZIP": "Cómo obtener tu ZIP", "On a computer, open LinkedIn. Under Me, choose Settings & Privacy.": "En una computadora, abre LinkedIn. En «Yo», elige «Configuración y privacidad».", "Go to Data privacy and select Get a copy of your data.": "En «Privacidad de datos», elige «Obtener una copia de tus datos».", "Choose the larger archive, then select Request archive.": "Elige el archivo de datos más completo y pulsa «Solicitar archivo».", "When LinkedIn emails you, download the ZIP. Return here and select the file without unzipping it.": "Cuando recibas el correo de LinkedIn, descarga el ZIP. Regresa y selecciona el archivo sin descomprimirlo.", "Open LinkedIn in a new tab": "Abrir LinkedIn en otra pestaña", "Progress & backups": "Progreso y copias", "Start over / erase session": "Borrar sesión y empezar de nuevo", "Your story stays on this device. Only the final preview goes into your PDF.": "Tu historia permanece en este dispositivo. El PDF solo incluye la vista previa final.", "On a shared device, disable this option or erase your session. Download a private backup to keep your progress even if browser storage is cleared. Backups contain private content; do not share them.": "En un dispositivo compartido, desactiva esta opción o borra tu sesión. Descarga una copia privada para conservar tu progreso si se borran los datos del navegador. No compartas tu copia.", "Stations": "Estaciones", "Back": "Volver", "Next station": "Siguiente estación", "Download private backup (.json)": "Descargar copia privada (.json)", "Based on": "Inspirada en", "by Gnomai Lab": "de Gnomai Lab", "Station 06": "Estación 06", "LinkedIn recap": "Resumen de LinkedIn", "My": "Mi", "Story": "historia", "Your reflections are here in your own words. Move, edit or remove any passage. Keep private details out of the preview. Your original notes stay intact.": "Aquí están tus reflexiones. Mueve, edita o elimina cualquier fragmento. Retira de la vista previa lo que quieras mantener en privado. Tus notas originales se conservan.", "View your previous draft": "Ver mi borrador anterior", "Add previous draft to this story": "Añadir borrador anterior a mi historia", "Shape my story": "Dar forma a mi historia", "PDF colors ↓": "Colores del PDF ↓", "Story structure": "Estructura de la historia", "+ Add a turning point": "+ Añadir un punto de inflexión", "What changed between then and now?": "¿Qué cambió desde entonces?", "Personalize the cover": "Personalizar la portada", "Preview the cover": "Ver la portada", "Your name or alias (optional)": "Tu nombre o alias (opcional)", "Add your name or alias": "Escribe tu nombre o alias", "This appears on the cover and in copied text. Leave blank to omit it.": "Aparecerá en la portada y el texto copiado. Si prefieres omitirlo, deja el campo vacío.", "Your blocks": "Mis bloques", "Undo": "Deshacer", "Restore": "Restaurar", "Preview ↓": "Vista previa ↓", "+ Add a block": "+ Añadir bloque", "+ Activity counts": "+ Cifras de actividad", "View full story ↓": "Leer toda la historia ↓", "Restore uses your latest reflections. Undo reverses your last change.": "Restaurar recupera tus últimas reflexiones. Deshacer revierte el último cambio.", "My preview": "Vista previa", "Slides": "Páginas", "Text": "Texto", "PDF colors": "Colores del PDF", "View cover": "Ver portada", "Forest": "Bosque", "Amber": "Ámbar", "Ink": "Tinta", "Previous slide": "Página anterior", "Next slide": "Página siguiente", "Copy story": "Copiar historia", "Save as PDF": "Guardar PDF", "Choose “Save as PDF” in the print dialog. Only you decide whether to post on LinkedIn.": "Elige «Guardar como PDF» al imprimir. Tú decides si quieres publicar en LinkedIn.", "↑ Back to My Story": "↑ Volver a Mi historia"};
+const copyES={"Every story helps us grow.": "Cada historia nos ayuda a crecer.", "How was your journey through": "¿Cómo fue tu recorrido por", "? Was there something you loved, something you missed, or something you would change?": "? ¿Hubo algo que te encantó, algo que echaste de menos o algo que cambiarías?", "We'd love to hear from you.": "Nos encantaría saberlo.", "Share your thoughts": "Comparte tu experiencia", "Preview only. Email feedback is not enabled yet.": "Vista previa. El envío de comentarios por correo aún no está habilitado.", "Only what you choose to share will reach us.": "Solo recibiremos lo que decidas compartir.","Private and local.":"Privado y local.","Your archive and reflections stay on this device.":"Tu archivo y tus reflexiones se quedan en este dispositivo.","Free to use, with no account and no AI.":"Gratis, sin cuenta y sin IA.","Language": "Idioma", "Privacy": "Privacidad", "Close": "Cerrar", "Home": "Inicio", "Your privacy": "Tu privacidad", "The app opens your ZIP in this browser. It reads posts, comments, reactions and connection dates. It skips messages and ignores contact names and email fields.": "La app abre tu ZIP en este navegador. Lee publicaciones, comentarios, reacciones y fechas de conexión. Omite los mensajes y descarta los campos de nombres y correos de tus contactos.", "Your archive and writing stay on this device. The app uses no AI or analytics. The hosting service may record visits. The LinkedIn help link opens an external site.": "Tu archivo y tus textos permanecen en este dispositivo. La app funciona sin IA ni analítica. El servicio que la aloja puede registrar las visitas. El enlace de ayuda abre LinkedIn en otra pestaña.", "Saving is off by default. Anyone with access to this browser profile could open a saved reflection. Keep your ZIP and backup private. Only share the finished PDF if you choose to.": "El guardado está desactivado por defecto. Quien use este perfil del navegador podría abrir una reflexión guardada. Mantén en privado tu ZIP y tu copia de seguridad. Si quieres compartir tu historia, usa el PDF final.", "Your PDF includes only your preview. Check it before sharing. Nothing is posted automatically.": "El PDF solo incluye la vista previa. Revísala antes de compartirlo. Nada se publica automáticamente.", "You lived a whole year.": "Viviste un año entero.", "Pieces of it found their way onto LinkedIn.": "Una parte de ese año llegó a LinkedIn.", "Somewhere between your posts and comments, there’s a story waiting to be told.": "Entre tus publicaciones y comentarios, hay una historia que espera ser contada.", "Begin my reflection →": "Comenzar mi reflexión →", "Explore an example": "Explorar un ejemplo", "← Back": "← Volver", "Welcome back.": "Qué bueno tenerte de vuelta.", "Continue my reflection": "Retomar mi reflexión", "Delete saved reflection": "Eliminar reflexión guardada", "Let’s find": "Busquemos", "your traces": "tus huellas", "Your LinkedIn archive holds pieces of your year. Let’s bring them together and see what you discover.": "Tu archivo de LinkedIn guarda fragmentos de tu año. Reunámoslos para ver qué descubres.", "Your archive opens on your device.": "Tu archivo se abre en tu dispositivo.", "It’s never sent to a server.": "No se envía a ningún servidor.", "Choose my LinkedIn archive (.zip)": "Elegir mi archivo de LinkedIn (.zip)", "Don’t have your archive yet?": "¿Aún no tienes tu archivo?", "Show me how to get it →": "Cómo conseguirlo →", "Saving & backups": "Guardado y copias", "Save my progress automatically on this browser": "Guardar mi progreso automáticamente en este navegador", "On shared devices leave this off. Private backups contain your notes and archive data.": "Desactiva esta opción en dispositivos compartidos. Las copias contienen tus notas y datos del archivo.", "Restore a private backup (.json)": "Restaurar una copia privada (.json)", "How to get your ZIP": "Cómo obtener tu ZIP", "On a computer, open LinkedIn. Under Me, choose Settings & Privacy.": "En una computadora, abre LinkedIn. En «Yo», elige «Configuración y privacidad».", "Go to Data privacy and select Get a copy of your data.": "En «Privacidad de datos», elige «Obtener una copia de tus datos».", "Choose the larger archive, then select Request archive.": "Elige el archivo de datos más completo y pulsa «Solicitar archivo».", "When LinkedIn emails you, download the ZIP. Return here and select the file without unzipping it.": "Cuando recibas el correo de LinkedIn, descarga el ZIP. Regresa y selecciona el archivo sin descomprimirlo.", "Open LinkedIn in a new tab": "Abrir LinkedIn en otra pestaña", "Progress & backups": "Progreso y copias", "Start over / erase session": "Borrar sesión y empezar de nuevo", "Your story stays on this device. Only the final preview goes into your PDF.": "Tu historia permanece en este dispositivo. El PDF solo incluye la vista previa final.", "On a shared device, disable this option or erase your session. Download a private backup to keep your progress even if browser storage is cleared. Backups contain private content; do not share them.": "En un dispositivo compartido, desactiva esta opción o borra tu sesión. Descarga una copia privada para conservar tu progreso si se borran los datos del navegador. No compartas tu copia.", "Stations": "Estaciones", "Back": "Volver", "Next station": "Siguiente estación", "Download private backup (.json)": "Descargar copia privada (.json)", "Based on": "Inspirada en", "by Gnomai Lab": "de Gnomai Lab", "Station 06": "Estación 06", "LinkedIn recap": "Resumen de LinkedIn", "My": "Mi", "Story": "historia", "Your reflections are here in your own words. Move, edit or remove any passage. Keep private details out of the preview. Your original notes stay intact.": "Aquí están tus reflexiones. Mueve, edita o elimina cualquier fragmento. Retira de la vista previa lo que quieras mantener en privado. Tus notas originales se conservan.", "View your previous draft": "Ver mi borrador anterior", "Add previous draft to this story": "Añadir borrador anterior a mi historia", "Shape my story": "Dar forma a mi historia", "PDF colors ↓": "Colores del PDF ↓", "Story structure": "Estructura de la historia", "+ Add a turning point": "+ Añadir un punto de inflexión", "What changed between then and now?": "¿Qué cambió desde entonces?", "Personalize the cover": "Personalizar la portada", "Preview the cover": "Ver la portada", "Your name or alias (optional)": "Tu nombre o alias (opcional)", "Add your name or alias": "Escribe tu nombre o alias", "This appears on the cover and in copied text. Leave blank to omit it.": "Aparecerá en la portada y el texto copiado. Si prefieres omitirlo, deja el campo vacío.", "Your blocks": "Mis bloques", "Undo": "Deshacer", "Restore": "Restaurar", "Preview ↓": "Vista previa ↓", "+ Add a block": "+ Añadir bloque", "+ Activity counts": "+ Cifras de actividad", "View full story ↓": "Leer toda la historia ↓", "Restore uses your latest reflections. Undo reverses your last change.": "Restaurar recupera tus últimas reflexiones. Deshacer revierte el último cambio.", "My preview": "Vista previa", "Slides": "Páginas", "Text": "Texto", "PDF colors": "Colores del PDF", "View cover": "Ver portada", "Forest": "Bosque", "Amber": "Ámbar", "Ink": "Tinta", "Previous slide": "Página anterior", "Next slide": "Página siguiente", "Copy story": "Copiar historia", "Save as PDF": "Guardar PDF", "Choose “Save as PDF” in the print dialog. Only you decide whether to post on LinkedIn.": "Elige «Guardar como PDF» al imprimir. Tú decides si quieres publicar en LinkedIn.", "↑ Back to My Story": "↑ Volver a Mi historia"};
 // Paper cutouts drawn locally. Only fixed geometry enters the SVG.
 const outlines=[
  [[-154,107],[-130,-25],[-57,-52],[12,-76],[83,-112],[127,-123],[140,25],[15,65],[-44,115],[-100,101]],
@@ -1839,6 +1908,11 @@ function tryStation(stage,jump=false){
  if(jump)storyEditor.focusStyles();else window.scrollTo(0,0);
 }
 $('example').onclick=()=>tryStation(0);
-boot();
+// Preview link opens only the fictional example, without reading a saved session.
+if(location.hash==='#feedback'){
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ tryStation(5);
+ document.fonts.ready.then(()=>requestAnimationFrame(()=>$('exportArea').shadowRoot.getElementById('feedback').scrollIntoView({block:'center'})));
+}else boot();
 
 </script></body></html>
