@@ -658,7 +658,22 @@ aside{position:sticky;top:12px;min-width:0}
 .sheet .art,.sheet.front .art{width:100%;left:0;height:25%;display:flex;justify-content:flex-end;padding:0 4% 0 0}
 .sheet .art svg{width:60%;height:100%;display:block}
 
-.sheet .art .fine{stroke:var(--accent)}
+ .sheet .art .fine{stroke:var(--accent)}
+#closingSettings{border-top:1px solid var(--line);padding:15px 0 10px;margin-top:18px}
+#closingSettings .between{gap:8px;align-items:center}
+#closingSettings label{font:19px var(--serif);color:var(--ink)}
+#closingMessage{width:100%;border:1px solid #b5beae;background:var(--card);border-radius:7px;padding:9px 12px;color:var(--ink);font:16px/1.4 var(--serif);margin:8px 0}
+.closing .cardBorder{position:absolute;inset:4.5%;border:1px solid var(--accent);opacity:.7;pointer-events:none}
+.closing .closingArt{position:absolute;top:8%;left:13%;width:74%;height:34%;display:block}
+:host([data-look=horizon]) .closing{--closingSun:#d74730}
+.closing .closingWords{position:absolute;left:10%;right:10%;top:43%;height:23%;display:flex;align-items:center;justify-content:center;text-align:center}
+.closing .closingMessage{margin:0;font:italic var(--message-size,6.3cqw)/1.15 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.closing .closingYear{position:absolute;top:67%;left:8%;right:8%;text-align:center;font:12cqw/1 var(--serif);letter-spacing:-.045em;color:var(--accent)}
+.closing .closingYear:before{content:"";display:block;width:22%;border-top:1px solid var(--accent);margin:0 auto 2.8cqw}
+.closing .closingName{position:absolute;top:81%;left:10%;right:10%;text-align:center;font:italic var(--name-size,4.6cqw)/1.2 var(--serif);overflow-wrap:anywhere;white-space:pre-wrap}
+.closing .closingName:empty{display:none}
+.closing .closingBrand{position:absolute;left:8%;right:8%;bottom:7%;font:600 2.1cqw/1.2 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;text-align:center}
+
 #paths button{min-width:0}
 .between,.tools,.controls,.row{flex-wrap:wrap}
 #looks button{font-size:12px}
@@ -768,6 +783,11 @@ aside{position:sticky;top:12px;min-width:0}
    <div id="blocks"></div>
    <div id="end" class="between"><button class="link" id="add">+ Add a block</button><button class="link" id="numbers" hidden>+ Activity counts</button><button class="link" id="review">View full story ↓</button></div>
    <p class="light">Restore uses your latest reflections. Undo reverses your last change.</p>
+   <section id="closingSettings">
+    <div class="between"><label for="closingMessage" id="closingLabel">Year-end card</label><button type="button" class="link" id="showClosing">View card</button></div>
+    <input id="closingMessage" type="text" maxlength="100" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="closingHint">
+    <p class="light" id="closingHint">Make the message your own, or leave it blank.</p>
+   </section>
   </section>
   <aside id="preview">
    <div id="frame">
@@ -1398,7 +1418,7 @@ function readStories(input){
   if(!d.blocks.every(valid)||!d.source.every(valid))continue;
   const clean=({key,text})=>({key,text});
   drafts[year]={name:typeof d.name==='string'?d.name.slice(0,80):'',structure:[0,1,2].includes(d.structure)?d.structure:0,
-   blocks:d.blocks.map(clean),source:d.source.map(clean)};
+   blocks:d.blocks.map(clean),source:d.source.map(clean),...(typeof d.closing==='string'?{closing:d.closing.slice(0,100)}:{})};
  }
  return drafts;
 }
@@ -1577,7 +1597,7 @@ const get_paths=()=>([
 ]);
 let paths=get_paths();
 let originals=[],blocks=[],year,structure=0,reading=false,page=0,pages=[],historyStack=[],uid=0;
-let source=[],previous=[],counts='',currentSession=null,modified=false;
+let source=[],previous=[],counts='',currentSession=null,modified=false,closingCustom=null;
 const copy=v=>JSON.parse(JSON.stringify(v));
 const number=n=>String(n).padStart(2,'0');
 const btn=(label,action,disabled=false)=>{
@@ -1597,7 +1617,7 @@ function storeDraft(){
  if(!modified||state!==currentSession||state.year!==year||state.stage!==5)return;
  modified=false;
  state.stories??={};
- state.stories[year]={name:$('byline').value,structure,blocks:plain(blocks),source:plain(source)};
+ state.stories[year]={name:$('byline').value,structure,blocks:plain(blocks),source:plain(source),...(closingCustom!==null?{closing:closingCustom}:{})};
  saveProgress();
 }
 function open(){
@@ -1626,6 +1646,8 @@ function open(){
  blocks=draft?draft.blocks.map(b=>makeBlock(b.key,b.text)):copy(originals);
  if(!draft&&!blocks.length&&previous.length)blocks=previous.map(s=>makeBlock('previous',s));
  $('byline').value=draft?.name??old.name;
+ closingCustom=typeof draft?.closing==='string'?draft.closing:null;
+ refreshClosingCopy();$('closingMessage').value=closingCustom??defaultClosing();
  $('recapYear').textContent=year;
  $('showCover').textContent=recapTitle();
  render();
@@ -1649,7 +1671,7 @@ function arrange(k){
  blocks.sort((a,b)=>rank(a)-rank(b));
  render(blocks.find(b=>b.text.trim())?.id);tell(pick("Order changed. Your edits stay with each block.","Orden actualizado. Cada bloque conserva tus cambios."));
 }
-function refreshCopy(){paths=get_paths();labels=get_labels();$('paths').replaceChildren();paths.forEach(([name,hint,keys,svg],i)=>{
+function refreshCopy(){refreshClosingCopy();paths=get_paths();labels=get_labels();$('paths').replaceChildren();paths.forEach(([name,hint,keys,svg],i)=>{
  const b=btn('',()=>arrange(i));b.setAttribute('aria-label',pick("A year of ","Un año de ")+name.toLowerCase());
  b.innerHTML='<svg viewBox="0 0 40 42" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+svg+'"/></svg><span>'+name+'<small>'+hint+'</small></span>'+icon('check').replace('<svg ','<svg class="check" ');
  $('paths').append(b);
@@ -1838,6 +1860,27 @@ $('byline').oninput=()=>{
  modified=true;
  coverPreview();storeDraft();
 };
+function defaultClosing(){return pick("Here's to all that we are becoming.","Por todo lo que estamos llegando a ser.")}
+function refreshClosingCopy(){
+ $('closingLabel').textContent=pick('Year-end card','Tarjeta de fin de año');
+ $('showClosing').textContent=pick('View card','Ver tarjeta');
+ $('closingHint').textContent=pick('Make the message your own, or leave it blank.','Escribe tu propio mensaje o déjalo en blanco.');
+ $('closingMessage').placeholder=defaultClosing();
+}
+$('showClosing').onclick=()=>{reading=false;preview('closing');$('preview').scrollIntoView({block:'nearest'})};
+$('closingMessage').oninput=()=>{closingCustom=$('closingMessage').value;modified=true;reading=false;preview('closing');storeDraft()};
+function closingCard(p){
+ const el=document.createElement('section');el.className='sheet closing';el.dataset.theme=0;
+ // Reuse the exact bird and sunrise geometry from station six, recolored by the selected palette.
+ el.innerHTML='<div class="cardBorder" aria-hidden="true"></div><svg class="closingArt" viewBox="0 0 640 250" aria-hidden="true"><g><circle cx="483" cy="114" r="103" fill="var(--closingSun,var(--sunInk))"/><circle cx="483" cy="114" r="111" fill="none" stroke="var(--accent)" stroke-width="1.7"/></g><path d="M12 197C75 205 115 166 146 191S222 225 271 181" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><g transform="translate(69 -4) scale(1.07)">'+cutBird()+'</g><g stroke="var(--accent)" fill="none" stroke-width="2" stroke-linecap="round"><path d="M130 43v14m-7-7h14M410 24v14m-7-7h14M592 52v12m-6-6h12M73 136v12m-6-6h12"/></g></svg><div class="closingWords"><p class="closingMessage" dir="auto"></p></div><div class="closingYear"></div><div class="closingName" dir="auto"></div><div class="closingBrand">The Alchemy of a Year</div>';
+ const message=el.querySelector('.closingMessage');message.textContent=p.message;
+ el.style.setProperty('--message-size',(p.message.length>85?3.9:p.message.length>65?4.5:p.message.length>45?5.2:6.3)+'cqw');
+ el.querySelector('.closingYear').textContent=String(year+1);
+ const sign=p.name||'';
+ el.querySelector('.closingName').textContent=sign;
+ el.style.setProperty('--name-size',(sign.length>70?2.3:sign.length>45?3.3:sign.length>30?3.8:4.6)+'cqw');
+ return el;
+}
 function cover(p){
  const el=document.createElement('section');el.className='sheet front';el.dataset.theme=0;
  el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><b aria-hidden="true">✧</b></div><div class="coverTitle">'+pick("My ","Mi ")+year+' <i>'+pick("on LinkedIn","en LinkedIn")+'</i></div><div class="signature" dir="auto"></div><div class="sheetFoot">01 / '+number(pages.length)+'</div><div class="art">'+coverArt+'</div>';
@@ -1849,6 +1892,7 @@ function cover(p){
 }
 function sheet(p,i,measure=false){
  if(p.cover)return cover(p);
+ if(p.closing)return closingCard(p);
  const el=document.createElement('section');el.className='sheet';el.dataset.theme=i%4;
  el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><span>'+year+'</span></div><div class="words"><div class="passage"><h2 class="passageTitle"></h2><p class="quote"></p></div></div><div class="sheetFoot">'+number(i+1)+' / '+number(pages.length)+'</div>';
  el.querySelector('.passageTitle').textContent=p.title||'';
@@ -1922,14 +1966,15 @@ function draw(){
  const p=pages[page];
  $('slide').replaceChildren(...(p&&!reading?[sheet(p,page)]:[]));
  $('pager').hidden=reading||!p;
- $('count').textContent=p?(p.cover?pick("Cover · ","Portada · "):pick("Slide ","Página "))+(page+1)+pick(" of "," de ")+pages.length:'';
+ $('count').textContent=p?(p.cover?pick("Cover · ","Portada · "):p.closing?pick("Year-end card · ","Tarjeta · "):pick("Slide ","Página "))+(page+1)+pick(" of "," de ")+pages.length:'';
  $('prev').disabled=page<=0;$('forward').disabled=page>=pages.length-1;
  root.querySelectorAll('.block').forEach(b=>b.classList.toggle('active',b.id==='block'+p?.id));
 }
 function preview(id,reset=false){
  $('print').replaceChildren();
  const items=passages();pages=paginate(items);
- if(items.length)pages.unshift({id:'cover',cover:true,name:signature()});
+ if(items.length){pages.unshift({id:'cover',cover:true,name:signature()});pages.push({id:'closing',closing:true,name:signature(),message:(closingCustom??defaultClosing()).trim()})}
+ $('closingSettings').hidden=!items.length;
  page=reset?0:Math.min(page,Math.max(0,pages.length-1));
  $('empty').hidden=!!items.length;
  $('empty').textContent=pick("Add a block to begin or revisit your earlier reflections.","Añade un bloque o vuelve a tus reflexiones anteriores.");
@@ -1943,7 +1988,7 @@ function preview(id,reset=false){
  $('cards').setAttribute('aria-pressed',!reading);$('text').setAttribute('aria-pressed',reading);
  $('copy').disabled=$('pdf').disabled=!items.length;
  $('review').disabled=!items.length;
- $('privacy').textContent=items.length?pick("Your export includes ","Tu PDF incluye ")+(items.length===1?pick("one block","un bloque"):pick("all ","los ")+items.length+pick(" blocks"," bloques"))+pick(" in this preview."," de esta vista previa."):'';
+ $('privacy').textContent=items.length?pick("Your export includes ","Tu PDF incluye ")+(items.length===1?pick("one block","un bloque"):pick("all ","los ")+items.length+pick(" blocks"," bloques"))+pick(" and your year-end card."," y tu tarjeta de fin de año."):'';
  if(id)goTo(id);else draw();
 }
 $('cards').onclick=()=>{reading=false;preview()};
