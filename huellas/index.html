@@ -214,7 +214,7 @@ main:not(.inside) .barrow,main:not(.inside) .barrow button{color:#fff6e2;font-si
 .copy h1 em{font-style:normal;color:#db5709}
 .copy p:not(.notice){font:clamp(19px,2.13vw,37px)/1.33 Georgia,serif;letter-spacing:-.016em;margin:.88em 0;max-width:23em}
 .copy p strong{font-size:1.08em}
-.copy .heroActions{margin-top:clamp(30px,4.5vw,65px);gap:16px 2vw}
+.copy .heroActions{margin-top:clamp(18px,2.2vw,33px);gap:16px 2vw}
 .action,#resume{background:#043e29;color:#fff8e7;line-height:1.4;justify-content:center;border-radius:99px;padding:.8em 1.48em}
 #intro button,#intro #go{font-size:clamp(16px,1.65vw,27px)}
 #intro #go{padding:.8em 1.48em}
@@ -353,22 +353,41 @@ body:has(.margins)::after{content:"";pointer-events:none;position:absolute;z-ind
 #work:has(.margins:not(.first))>h2{max-width:67%;text-wrap:balance;line-height:1.07}
 #work:has(.margins:not(.first))>p.muted{max-width:64%;text-wrap:pretty}
 .margins:not(.first) .east{top:3px}
-.margins .sewing{animation:drawthread 2s ease-in-out both}
+
+.privacy-line{margin:clamp(20px,2vw,32px) 0 0;display:flex;align-items:flex-start;gap:11px;max-width:35em;font:clamp(14px,1.12vw,19px)/1.48 system-ui,sans-serif;color:#274f40;text-wrap:pretty}
+.privacy-line strong{color:#053e2c;font-weight:700}
+.privacy-line svg{flex:none;width:1.22em;margin-top:.08em;color:#9a4817}
+#hello{padding-top:clamp(88px,11vh,140px);padding-bottom:clamp(34px,5vh,80px)}
+@media(max-width:740px){#hello{padding:79px 0 24px}.privacy-line{font-size:14px;max-width:32em}#hello .heroActions{margin-top:20px}}
+/* Give the count and its caption separate rounded targets on one button. */
+#work .topic-node:is(:hover,:focus-visible,[aria-pressed=true]){background:transparent;color:#fff}
+#work .topic-label{border-radius:20px;max-width:100%;padding:4px 7px;line-height:1.22;text-wrap:balance}
+#work .topic-node:is(:hover,:focus-visible,[aria-pressed=true]) :is(.topic-bubble,.topic-label),
+#work .connection-chip:is(:hover,:focus-visible,[aria-pressed=true]){
+ background:#074731;color:#fff;border-color:#074731
+}
+#work .connection-chip:is(:hover,:focus-visible,[aria-pressed=true]) :is(span,small){color:#fff}
+#work .topic-node:focus-visible{outline:none}
+#work .topic-node:focus-visible .topic-bubble{outline:2px solid #a34f38;outline-offset:2px}
+#work .topic-node:is(:hover,:focus-visible,[aria-pressed=true]) .topic-bubble{box-shadow:0 0 0 3px #fffdf7,0 0 0 4px #c69740}
+#work .topic-node{gap:6px;width:126px}
+@media(max-width:500px){#work .topic-node{width:min(27vw,108px)}#work .topic-label{padding:4px 5px}}
+@media(max-width:369px){#work .topic-node{width:27.5vw}#work .topic-label{padding:4px 3px;font-size:11px}}
+.margins .sewing{animation:drawthread 3.15s cubic-bezier(.32,.14,.58,.94) both}
+.bloom{transform-origin:369px 106px;animation:unfurl 2.3s cubic-bezier(.22,.65,.29,1) both}
+@keyframes unfurl{from{transform:rotate(-17deg) scale(.7);opacity:.35}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.bloom{animation:none}}
+
 .pin{animation:fasten .46s ease-out both}
-.crease{animation:paperFold 1.45s ease-out both;transform-origin:132px 108px;filter:drop-shadow(0 7px 6px #6d380d2b)}
+ .origami{filter:drop-shadow(2px 6px 4px #62290e38)}
 #app:has(#sky:not([hidden])){isolation:isolate}
 #sky{height:0;position:relative;z-index:-1;pointer-events:none}
 #sky .margins{height:clamp(235px,20vw,296px);top:-8px;mask-image:linear-gradient(#000 81%,transparent)}
 #sky .east{width:clamp(360px,41vw,685px);top:0}
 #sky .west{top:0;width:max(0px,calc(50% - 523px))}
 #sky .bird{--sunInk:#f0a024;--shadeInk:#9f4216;--lightInk:#fff2c6;filter:drop-shadow(2px 9px 7px #62301335)}
-.bird .flight{animation:lift 2.9s cubic-bezier(.18,.63,.26,1) both;transform-origin:125px 120px}
-.bird .wing{transform-origin:132px 117px;animation:openWing .88s ease-in-out 3}
 .sunrise{animation:sunrise 1.9s ease-out both;transform-origin:483px 114px}
-@keyframes lift{0%{opacity:0;transform:translate(-90px,78px) rotate(-14deg) scale(.48)}20%{opacity:1}56%{transform:translate(-40px,-9px) rotate(-7deg) scale(.89)}82%{transform:translate(-12px,7px) rotate(2deg)}100%{opacity:1;transform:none}}
-@keyframes openWing{0%,100%{transform:none}48%{transform:scaleY(.18) skewX(-16deg)}}
 @keyframes sunrise{0%{opacity:.25;transform:translateY(56px) scale(.81)}100%{opacity:1;transform:none}}
-@keyframes paperFold{0%{opacity:.18;transform:scaleY(.17) rotate(14deg)}60%{transform:scaleY(1.05) rotate(-3deg)}100%{opacity:1;transform:none}}
 @keyframes fasten{0%{opacity:0;transform:scale(.1)}75%{transform:scale(1.16)}100%{opacity:1;transform:none}}
 @media(min-width:1450px){#work:has(.margins:not(.first))>p.muted{margin-bottom:54px}}
 @media(max-width:1000px){#sky .east{width:43vw;top:10px}}
@@ -407,6 +426,7 @@ body:has(.margins)::after{content:"";pointer-events:none;position:absolute;z-ind
 <h1>The Alchemy<br><em>of a Year</em></h1>
 <p><strong>You lived a whole year.</strong><br>Pieces of it found their way onto LinkedIn.</p>
 <p>Somewhere between your posts and comments, there’s a story waiting to be told.</p>
+<div class="privacy-line"><svg aria-hidden="true" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="10" width="18" height="12" rx="2"/><path d="M5 10V7a6 6 0 0 1 12 0v3"/></svg><div><strong>Private and local.</strong> <span>Your archive and reflections stay on this device.</span><br><span>Free to use, with no account and no AI.</span></div></div>
 <div class="heroActions"><button class="action" id="go">Begin my reflection →</button><button class="bare underline" id="example">Explore an example</button></div>
 </div>
 <div class="copy" id="start" hidden>
@@ -607,11 +627,6 @@ aside{position:sticky;top:12px;min-width:0}
 #looks span{display:block;border-radius:4px;height:31px;overflow:hidden}
 
 
-.flight{animation:fly 2.55s cubic-bezier(.22,.69,.2,1) both}
-.wing{transform-origin:132px 117px;animation:beat .83s ease-in-out 3}
-@keyframes fly{0%{transform:translate(-200px,95px) rotate(-10deg)}60%{transform:translate(-16px,-7px) rotate(-3deg)}100%{transform:none}}
-@keyframes beat{0%,100%{transform:none}50%{transform:scaleY(.23) skewX(-16deg)}}
-@media(prefers-reduced-motion:reduce){.flight,.wing{animation:none}}
 #looks #horizon span{background:linear-gradient(100deg,#073e2c 42%,#f6b23e 42% 70%,#fff1d3 70%)}
 #looks #botanical span{background:linear-gradient(100deg,#ffdf91 42%,#a23c1c 42% 70%,#412319 70%)}
 #looks #celestial span{background:linear-gradient(100deg,#182744 42%,#f0c267 42% 70%,#f8eede 70%)}
@@ -624,7 +639,7 @@ aside{position:sticky;top:12px;min-width:0}
 .signature:before{border-color:var(--accent)}
 .sheet .art,.sheet.front .art{width:100%;left:0;height:25%;display:flex;justify-content:flex-end;padding:0 4% 0 0}
 .sheet .art svg{width:60%;height:100%;display:block}
-.sheet .art .flight,.sheet .art .wing{animation:none}
+
 .sheet .art .fine{stroke:var(--accent)}
 #paths button{min-width:0}
 .between,.tools,.controls,.row{flex-wrap:wrap}
@@ -711,7 +726,7 @@ aside{position:sticky;top:12px;min-width:0}
 const startLanguage=new URLSearchParams(location.search).get('lang');
 let lang=['en','es'].includes(startLanguage)?startLanguage:'es';
 const pick=(en,es)=>lang==='es'?es:en, uiWords=[];
-const copyES={"Language": "Idioma", "Privacy": "Privacidad", "Close": "Cerrar", "Home": "Inicio", "Your privacy": "Tu privacidad", "The app opens your ZIP in this browser. It reads posts, comments, reactions and connection dates. It skips messages and ignores contact names and email fields.": "La app abre tu ZIP en este navegador. Lee publicaciones, comentarios, reacciones y fechas de conexión. Omite los mensajes y descarta los campos de nombres y correos de tus contactos.", "Your archive and writing stay on this device. The app uses no AI or analytics. The hosting service may record visits. The LinkedIn help link opens an external site.": "Tu archivo y tus textos permanecen en este dispositivo. La app funciona sin IA ni analítica. El servicio que la aloja puede registrar las visitas. El enlace de ayuda abre LinkedIn en otra pestaña.", "Saving is off by default. Anyone with access to this browser profile could open a saved reflection. Keep your ZIP and backup private. Only share the finished PDF if you choose to.": "El guardado está desactivado por defecto. Quien use este perfil del navegador podría abrir una reflexión guardada. Mantén en privado tu ZIP y tu copia de seguridad. Si quieres compartir tu historia, usa el PDF final.", "Your PDF includes only your preview. Check it before sharing. Nothing is posted automatically.": "El PDF solo incluye la vista previa. Revísala antes de compartirlo. Nada se publica automáticamente.", "You lived a whole year.": "Viviste un año entero.", "Pieces of it found their way onto LinkedIn.": "Una parte de ese año llegó a LinkedIn.", "Somewhere between your posts and comments, there’s a story waiting to be told.": "Entre tus publicaciones y comentarios, hay una historia que espera ser contada.", "Begin my reflection →": "Comenzar mi reflexión →", "Explore an example": "Explorar un ejemplo", "← Back": "← Volver", "Welcome back.": "Qué bueno tenerte de vuelta.", "Continue my reflection": "Retomar mi reflexión", "Delete saved reflection": "Eliminar reflexión guardada", "Let’s find": "Busquemos", "your traces": "tus huellas", "Your LinkedIn archive holds pieces of your year. Let’s bring them together and see what you discover.": "Tu archivo de LinkedIn guarda fragmentos de tu año. Reunámoslos para ver qué descubres.", "Your archive opens on your device.": "Tu archivo se abre en tu dispositivo.", "It’s never sent to a server.": "No se envía a ningún servidor.", "Choose my LinkedIn archive (.zip)": "Elegir mi archivo de LinkedIn (.zip)", "Don’t have your archive yet?": "¿Aún no tienes tu archivo?", "Show me how to get it →": "Cómo conseguirlo →", "Saving & backups": "Guardado y copias", "Save my progress automatically on this browser": "Guardar mi progreso automáticamente en este navegador", "On shared devices leave this off. Private backups contain your notes and archive data.": "Desactiva esta opción en dispositivos compartidos. Las copias contienen tus notas y datos del archivo.", "Restore a private backup (.json)": "Restaurar una copia privada (.json)", "How to get your ZIP": "Cómo obtener tu ZIP", "On a computer, open LinkedIn. Under Me, choose Settings & Privacy.": "En una computadora, abre LinkedIn. En «Yo», elige «Configuración y privacidad».", "Go to Data privacy and select Get a copy of your data.": "En «Privacidad de datos», elige «Obtener una copia de tus datos».", "Choose the larger archive, then select Request archive.": "Elige el archivo de datos más completo y pulsa «Solicitar archivo».", "When LinkedIn emails you, download the ZIP. Return here and select the file without unzipping it.": "Cuando recibas el correo de LinkedIn, descarga el ZIP. Regresa y selecciona el archivo sin descomprimirlo.", "Open LinkedIn in a new tab": "Abrir LinkedIn en otra pestaña", "Progress & backups": "Progreso y copias", "Start over / erase session": "Borrar sesión y empezar de nuevo", "Your story stays on this device. Only the final preview goes into your PDF.": "Tu historia permanece en este dispositivo. El PDF solo incluye la vista previa final.", "On a shared device, disable this option or erase your session. Download a private backup to keep your progress even if browser storage is cleared. Backups contain private content; do not share them.": "En un dispositivo compartido, desactiva esta opción o borra tu sesión. Descarga una copia privada para conservar tu progreso si se borran los datos del navegador. No compartas tu copia.", "Stations": "Estaciones", "Back": "Volver", "Next station": "Siguiente estación", "Download private backup (.json)": "Descargar copia privada (.json)", "Based on": "Inspirada en", "by Gnomai Lab": "de Gnomai Lab", "Station 06": "Estación 06", "LinkedIn recap": "Resumen de LinkedIn", "My": "Mi", "Story": "historia", "Your reflections are here in your own words. Move, edit or remove any passage. Keep private details out of the preview. Your original notes stay intact.": "Aquí están tus reflexiones. Mueve, edita o elimina cualquier fragmento. Retira de la vista previa lo que quieras mantener en privado. Tus notas originales se conservan.", "View your previous draft": "Ver mi borrador anterior", "Add previous draft to this story": "Añadir borrador anterior a mi historia", "Shape my story": "Dar forma a mi historia", "PDF colors ↓": "Colores del PDF ↓", "Story structure": "Estructura de la historia", "+ Add a turning point": "+ Añadir un punto de inflexión", "What changed between then and now?": "¿Qué cambió desde entonces?", "Personalize the cover": "Personalizar la portada", "Preview the cover": "Ver la portada", "Your name or alias (optional)": "Tu nombre o alias (opcional)", "Add your name or alias": "Escribe tu nombre o alias", "This appears on the cover and in copied text. Leave blank to omit it.": "Aparecerá en la portada y el texto copiado. Si prefieres omitirlo, deja el campo vacío.", "Your blocks": "Mis bloques", "Undo": "Deshacer", "Restore": "Restaurar", "Preview ↓": "Vista previa ↓", "+ Add a block": "+ Añadir bloque", "+ Activity counts": "+ Cifras de actividad", "View full story ↓": "Leer toda la historia ↓", "Restore uses your latest reflections. Undo reverses your last change.": "Restaurar recupera tus últimas reflexiones. Deshacer revierte el último cambio.", "My preview": "Vista previa", "Slides": "Páginas", "Text": "Texto", "PDF colors": "Colores del PDF", "View cover": "Ver portada", "Forest": "Bosque", "Amber": "Ámbar", "Ink": "Tinta", "Previous slide": "Página anterior", "Next slide": "Página siguiente", "Copy story": "Copiar historia", "Save as PDF": "Guardar PDF", "Choose “Save as PDF” in the print dialog. Only you decide whether to post on LinkedIn.": "Elige «Guardar como PDF» al imprimir. Tú decides si quieres publicar en LinkedIn.", "↑ Back to My Story": "↑ Volver a Mi historia"};
+const copyES={"Private and local.":"Privado y local.","Your archive and reflections stay on this device.":"Tu archivo y tus reflexiones se quedan en este dispositivo.","Free to use, with no account and no AI.":"Gratis, sin cuenta y sin IA.","Language": "Idioma", "Privacy": "Privacidad", "Close": "Cerrar", "Home": "Inicio", "Your privacy": "Tu privacidad", "The app opens your ZIP in this browser. It reads posts, comments, reactions and connection dates. It skips messages and ignores contact names and email fields.": "La app abre tu ZIP en este navegador. Lee publicaciones, comentarios, reacciones y fechas de conexión. Omite los mensajes y descarta los campos de nombres y correos de tus contactos.", "Your archive and writing stay on this device. The app uses no AI or analytics. The hosting service may record visits. The LinkedIn help link opens an external site.": "Tu archivo y tus textos permanecen en este dispositivo. La app funciona sin IA ni analítica. El servicio que la aloja puede registrar las visitas. El enlace de ayuda abre LinkedIn en otra pestaña.", "Saving is off by default. Anyone with access to this browser profile could open a saved reflection. Keep your ZIP and backup private. Only share the finished PDF if you choose to.": "El guardado está desactivado por defecto. Quien use este perfil del navegador podría abrir una reflexión guardada. Mantén en privado tu ZIP y tu copia de seguridad. Si quieres compartir tu historia, usa el PDF final.", "Your PDF includes only your preview. Check it before sharing. Nothing is posted automatically.": "El PDF solo incluye la vista previa. Revísala antes de compartirlo. Nada se publica automáticamente.", "You lived a whole year.": "Viviste un año entero.", "Pieces of it found their way onto LinkedIn.": "Una parte de ese año llegó a LinkedIn.", "Somewhere between your posts and comments, there’s a story waiting to be told.": "Entre tus publicaciones y comentarios, hay una historia que espera ser contada.", "Begin my reflection →": "Comenzar mi reflexión →", "Explore an example": "Explorar un ejemplo", "← Back": "← Volver", "Welcome back.": "Qué bueno tenerte de vuelta.", "Continue my reflection": "Retomar mi reflexión", "Delete saved reflection": "Eliminar reflexión guardada", "Let’s find": "Busquemos", "your traces": "tus huellas", "Your LinkedIn archive holds pieces of your year. Let’s bring them together and see what you discover.": "Tu archivo de LinkedIn guarda fragmentos de tu año. Reunámoslos para ver qué descubres.", "Your archive opens on your device.": "Tu archivo se abre en tu dispositivo.", "It’s never sent to a server.": "No se envía a ningún servidor.", "Choose my LinkedIn archive (.zip)": "Elegir mi archivo de LinkedIn (.zip)", "Don’t have your archive yet?": "¿Aún no tienes tu archivo?", "Show me how to get it →": "Cómo conseguirlo →", "Saving & backups": "Guardado y copias", "Save my progress automatically on this browser": "Guardar mi progreso automáticamente en este navegador", "On shared devices leave this off. Private backups contain your notes and archive data.": "Desactiva esta opción en dispositivos compartidos. Las copias contienen tus notas y datos del archivo.", "Restore a private backup (.json)": "Restaurar una copia privada (.json)", "How to get your ZIP": "Cómo obtener tu ZIP", "On a computer, open LinkedIn. Under Me, choose Settings & Privacy.": "En una computadora, abre LinkedIn. En «Yo», elige «Configuración y privacidad».", "Go to Data privacy and select Get a copy of your data.": "En «Privacidad de datos», elige «Obtener una copia de tus datos».", "Choose the larger archive, then select Request archive.": "Elige el archivo de datos más completo y pulsa «Solicitar archivo».", "When LinkedIn emails you, download the ZIP. Return here and select the file without unzipping it.": "Cuando recibas el correo de LinkedIn, descarga el ZIP. Regresa y selecciona el archivo sin descomprimirlo.", "Open LinkedIn in a new tab": "Abrir LinkedIn en otra pestaña", "Progress & backups": "Progreso y copias", "Start over / erase session": "Borrar sesión y empezar de nuevo", "Your story stays on this device. Only the final preview goes into your PDF.": "Tu historia permanece en este dispositivo. El PDF solo incluye la vista previa final.", "On a shared device, disable this option or erase your session. Download a private backup to keep your progress even if browser storage is cleared. Backups contain private content; do not share them.": "En un dispositivo compartido, desactiva esta opción o borra tu sesión. Descarga una copia privada para conservar tu progreso si se borran los datos del navegador. No compartas tu copia.", "Stations": "Estaciones", "Back": "Volver", "Next station": "Siguiente estación", "Download private backup (.json)": "Descargar copia privada (.json)", "Based on": "Inspirada en", "by Gnomai Lab": "de Gnomai Lab", "Station 06": "Estación 06", "LinkedIn recap": "Resumen de LinkedIn", "My": "Mi", "Story": "historia", "Your reflections are here in your own words. Move, edit or remove any passage. Keep private details out of the preview. Your original notes stay intact.": "Aquí están tus reflexiones. Mueve, edita o elimina cualquier fragmento. Retira de la vista previa lo que quieras mantener en privado. Tus notas originales se conservan.", "View your previous draft": "Ver mi borrador anterior", "Add previous draft to this story": "Añadir borrador anterior a mi historia", "Shape my story": "Dar forma a mi historia", "PDF colors ↓": "Colores del PDF ↓", "Story structure": "Estructura de la historia", "+ Add a turning point": "+ Añadir un punto de inflexión", "What changed between then and now?": "¿Qué cambió desde entonces?", "Personalize the cover": "Personalizar la portada", "Preview the cover": "Ver la portada", "Your name or alias (optional)": "Tu nombre o alias (opcional)", "Add your name or alias": "Escribe tu nombre o alias", "This appears on the cover and in copied text. Leave blank to omit it.": "Aparecerá en la portada y el texto copiado. Si prefieres omitirlo, deja el campo vacío.", "Your blocks": "Mis bloques", "Undo": "Deshacer", "Restore": "Restaurar", "Preview ↓": "Vista previa ↓", "+ Add a block": "+ Añadir bloque", "+ Activity counts": "+ Cifras de actividad", "View full story ↓": "Leer toda la historia ↓", "Restore uses your latest reflections. Undo reverses your last change.": "Restaurar recupera tus últimas reflexiones. Deshacer revierte el último cambio.", "My preview": "Vista previa", "Slides": "Páginas", "Text": "Texto", "PDF colors": "Colores del PDF", "View cover": "Ver portada", "Forest": "Bosque", "Amber": "Ámbar", "Ink": "Tinta", "Previous slide": "Página anterior", "Next slide": "Página siguiente", "Copy story": "Copiar historia", "Save as PDF": "Guardar PDF", "Choose “Save as PDF” in the print dialog. Only you decide whether to post on LinkedIn.": "Elige «Guardar como PDF» al imprimir. Tú decides si quieres publicar en LinkedIn.", "↑ Back to My Story": "↑ Volver a Mi historia"};
 // Paper cutouts drawn locally. Only fixed geometry enters the SVG.
 const outlines=[
  [[-154,107],[-130,-25],[-57,-52],[12,-76],[83,-112],[127,-123],[140,25],[15,65],[-44,115],[-100,101]],
@@ -763,13 +778,24 @@ function marginPapers(stage=0){
   const mark=(symbol,y,fill=forest)=>'<text text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="143" y="'+y+'" fill="'+fill+'">'+symbol+'</text>';
   const light=(x,y)=>star(x,y,1.16,-.6);
   switch(stage){
-   case 1:
-    return shard(4,109,129,3,.43,'#e9ae32',forest,-2)+
-     shard(3,255,82,-10,.52,cream,'#768135',-5)+
-     shard(0,395,99,12,.57,'#91a04b',forest,-1)+
-     shard(2,523,110,-19,.52,'#fa8d28','#743c16',-7)+
-     shard(1,333,141,15,.54,amber,forest,-4)+
-     light(194,114)+star(510,45,.76,-3.3);
+   case 1:{
+    // Each petal is a torn piece of paper with a lighter folded edge.
+    const petal=(angle,n,r,color,edge)=>{
+      const tip=r+(n%3)*4, half=r*.255;
+      return '<g transform="rotate('+angle+')">'+
+       strip([[-7,3],[-half,-r*.48],[-half*.64,-r*.74],[2,-tip],[half,-r*.62],[half*.8,-r*.32],[8,1]],n+10,color,'#ffe7ad')+
+       '<path d="M1 0L2 -'+tip+' L'+(half*.87)+' -'+(r*.6)+'Z" fill="'+edge+'"/></g>'
+    };
+    const ring=(count,r,offset,front)=>Array.from({length:count},(_,n)=>petal(offset+360*n/count,n,r,
+      front?(n%2?'#f89b1d':'#ef7910'):(n%2?'#b95316':'#d77a16'),front?'#ffcf5a':'#ffb431')).join('');
+    return '<g transform="translate(369 106)">'+
+     [-111,-78,82,108].map((rot,j)=>'<g transform="rotate('+rot+') scale(1.1 .96)">'+
+       strip([[0,0],[-32,-55],[-26,-105],[1,-168],[13,-129],[31,-80],[18,-27]],j+5,j%2?forest:'#838b36')+
+       '<path fill="#fbd26c" d="M0 0Q-16 -69 1 -157Q-10 -68 5 0M-6 -73L-24 -110L-6 -80"/></g>').join('')+
+     '</g><g class="bloom"><g transform="translate(369 106)">'+ring(10,94,15,false)+ring(10,82,-3,true)+
+     '<circle r="30" fill="#164632" stroke="#ffebae" stroke-width="3"/><circle r="21" fill="#657934" stroke="#efb634" stroke-width="2"/>'+
+     star(0,0,.71,-1.5)+'</g></g>'+star(149,118,.95,-2)+star(553,42,.7,-3.3);
+   }
    case 2:
     return paper(2,140,127,6,.50,cream,mark('“',79))+
      paper(0,296,80,-8,.60,'#ffcc60',mark('?',37))+
@@ -781,13 +807,12 @@ function marginPapers(stage=0){
     const path='M655 162C559 176 581 70 505 84S462 178 384 131C340 104 407 66 394 104C378 149 354 45 283 69S214 163 165 139S112 77 74 121';
     return shard(2,452,109,-12,.71,'#fff3d4','#969557',-3)+
      '<g fill="none" stroke-linecap="round"><path class="sewing" pathLength="1" stroke="#fff2cc" stroke-width="10" d="'+path+'"/><path class="sewing" pathLength="1" stroke="#b24b13" stroke-width="5" d="'+path+'"/></g>'+
-     dot(505,84,forest,.27)+dot(384,131,rust,.57)+dot(283,69,forest,1.13)+dot(165,139,rust,1.55)+star(74,121,1.05,-.4);
+     dot(505,84,forest,.72)+dot(384,131,rust,1.22)+dot(283,69,forest,1.79)+dot(165,139,rust,2.24)+star(74,121,1.05,-5.4);
    }
    case 4:
-    return shard(4,146,126,-3,.35,cream,forest,-4)+
-     shard(1,235,89,-15,.35,amber,rust,-7)+
-     '<g transform="translate(297 56) rotate(-13 100 60) scale(.86)"><g class="crease"><path fill="#e6aa2f" d="M0 0L278 94L15 196L81 104Z"/><path fill="#c55115" d="M15 196L103 86L278 94Z"/><path fill="#fff9e6" d="M0 0L278 94L127 134Z"/><path fill="#99702f" d="M127 134L278 94L72 184Z"/><path fill="#ffda85" d="M0 0L220 70L127 134Z"/><path d="M0 0L127 134L278 94" stroke="#fff9e0" fill="none" stroke-width="2"/></g></g>'+
-     star(262,126,1,-2)+light(554,56);
+    return shard(4,139,118,-3,.35,cream,forest,-4)+
+     shard(1,218,68,-15,.35,amber,rust,-7)+
+     '<g class="origami"></g>'+star(252,144,.77,-2)+light(547,55);
    case 5:
     return '<g class="sunrise"><circle cx="483" cy="114" r="103" fill="#f97b18"/><circle cx="483" cy="114" r="111" fill="none" stroke="#e7a732" stroke-width="1.7"/></g>'+
      '<g transform="translate(69 -4) scale(1.07)" class="bird">'+cutBird()+'</g>'+
@@ -845,6 +870,93 @@ function lockImport(locked){
 }
 $('zip').onchange=async e=>{let f=e.target.files[0];if(!f)return;lockImport(true);$('status').textContent=pick("Reading selected files locally…","Leyendo los archivos en tu dispositivo…");try{if(f.size>100*1024*1024)throw Error(pick("This ZIP exceeds the 100 MB limit","Este ZIP supera el límite de 100 MB"));let {files,warnings}=await unzip(await f.arrayBuffer());if(!Object.values(files).some(rows=>rows.length))throw Error(pick("No supported LinkedIn CSV files found. ","No encontramos datos de LinkedIn compatibles. ")+warnings.join('; '));state.sets=files;state.warning=warnings.join(' · ');const years=new Set();for(const rows of Object.values(files))for(const row of rows)years.add(+row.date.slice(0,4));if(years.size&&!years.has(state.year))state.year=Math.max(...years);e.target.value='';begin()}catch(err){$('status').textContent=err.message+' '+pick('Choose the original LinkedIn ZIP and try again.','Elige el ZIP original de LinkedIn e inténtalo de nuevo.')}finally{lockImport(false);e.target.value=''}};
 function field(key,question,parent){let l=el('label',question),t=el('textarea');t.spellcheck=false;t.autocomplete='off';t.value=state.notes[key]||'';t.addEventListener('input',()=>{state.notes[key]=t.value;saveProgress()});l.append(t);parent.append(l)}
+// Static, local SVG. Project each fold around its actual crease. The sheet
+// becomes a kite, closes along its spine, then lifts its neck and folds its beak.
+function animatePaper(frame,flight){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const part=frame.querySelector(flight?'.flight':'.origami');
+ if(!part)return;
+ const wing=part.querySelector('.wing');
+ const duration=flight?4100:3860;
+ const phase=(t,start,end)=>Math.min(1,Math.max(0,(t-start)/(end-start)));
+ const ease=t=>t*t*(3-2*t);
+ const PI=Math.PI;
+ // Hinge endpoints stay fixed during the turn. Only the normal contracts.
+ function fold(p,a,b,f){
+  const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+  const nx=-dy/len,ny=dx/len;
+  const d=(p[0]-a[0])*nx+(p[1]-a[1])*ny, lift=Math.abs(d)*Math.sin(PI*f);
+  const shift=d*(Math.cos(PI*f)-1);
+  return [p[0]+nx*shift+.085*lift,p[1]+ny*shift-.19*lift];
+ }
+ const between=(p,q,k)=>p.map((v,i)=>v+(q[i]-v)*k);
+ const A=[0,0],B=[110,-110],C=[220,0],D=[110,110],k=Math.SQRT2-1;
+ const s=220*k/(1+k),U=[s,-s],V=[s,s],L=[125,0],x=(220*k+125*.62)/(k+.62),P=[x,(x-220)*k];
+ const Q=fold(C,L,P,1),H=between(L,Q,.73),J=between(P,Q,.71);
+ const faces=[];
+ function form(t){
+  const first=phase(t,.04,.25),second=phase(t,.16,.37),spine=phase(t,.37,.59);
+  const neck=phase(t,.59,.835),beak=phase(t,.825,.99);
+  const zoom=ease(phase(t,.32,.89));
+  let count=0;
+  function facet(points,fill,stroke='#ffedbf'){
+   let face=faces[count];
+   if(!face){face=document.createElementNS('http://www.w3.org/2000/svg','polygon');face.setAttribute('stroke-width',1.25);face.setAttribute('stroke-linejoin','round');part.append(face);faces.push(face)}
+   count++;face.setAttribute('points',points.map(p=>p.join(',')).join(' '));face.setAttribute('fill',fill);face.setAttribute('stroke',stroke);
+  }
+  part.setAttribute('transform','translate('+(395+10*zoom)+' '+(112+53*zoom)+') scale('+(.9+.49*zoom)+') translate('+(-110+15*zoom)+' 0)');
+  if(t<.59){
+   facet([A,U,C],'#f8b534');
+   facet([U,fold(B,U,C,first),C],first<.5?'#ffdb8a':'#bd5314');
+   const lower=p=>fold(p,A,C,spine);
+   facet([A,lower(V),C],spine<.5?'#ffce65':'#f0981d');
+   if(spine<.5)facet([lower(V),lower(fold(D,V,C,second)),C],second<.5?'#ffdb8a':'#fff0b9');
+   else facet([A,lower(V),[s,0]],'#ffda77');
+  }else{
+   facet([A,U,P,L],'#f0981d');
+   facet([A,U,[s,0]],'#ffda77');
+   const raise=p=>fold(p,L,P,neck);
+   if(neck<1){
+    const tip=raise(C);
+    facet([L,P,tip],neck<.5?'#f0981d':'#ffce58');
+    if(neck>=.5)facet([L,between(L,P,.46),tip],'#c65b13');
+   }else{
+    facet([L,P,J,H],'#ffce58');
+    facet([L,between(L,P,.46),H],'#c65b13');
+    facet([H,J,fold(Q,H,J,beak)],beak<.5?'#ffce58':'#a14413');
+   }
+   // The top layer separates slightly along the back of the resting bird.
+   const open=ease(phase(t,.7,1));
+   const tip=[U[0]-21*open,U[1]-9*open];
+   facet([[s,0],P,tip],open>0?'#f9ab24':'#f0981d');
+   facet([tip,[s,0],between([s,0],P,.62*open)],'#d56b14');
+  }
+  faces.forEach((f,i)=>f.style.display=i<count?'':'none');
+ }
+ function glide(t){
+  // One continuous trajectory. The wing slows into a glide before settling.
+  const r=1-t, rise=1-r*r, beats=2.9*t-.4*t*t;
+  const pulse=Math.sin(PI*beats)**2 * (1-ease(phase(t,.62,1)));
+  const y=57*r*r-17*Math.sin(PI*rise)+4*pulse;
+  part.setAttribute('transform','translate('+(-128*r*r)+' '+y+') rotate('+(-11*r*r+3*Math.sin(PI*t*2)*r)+' 125 120) translate(125 120) scale('+(1-.29*r*r)+') translate(-125 -120)');
+  part.setAttribute('opacity',ease(phase(t,0,.135)));
+  // Conjugate the flap with the sloping axis from the shoulder to the breast.
+  wing.setAttribute('transform','translate(125 122) rotate(-19.855) matrix(1 0 '+(.115*pulse)+' '+(1-.67*pulse)+' 0 0) rotate(19.855) translate(-125 -122)');
+ }
+ const draw=flight?glide:form;
+ if(reduce.matches){draw(1);return}
+ draw(0);
+ let start;
+ function tick(now){
+  if(!part.isConnected)return;
+  start??=now;
+  const t=reduce.matches?1:Math.min(1,(now-start)/duration);
+  draw(t);
+  if(t<1)requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+}
+
 function paintStation(){
  const i=state.stage, finale=i===5, sky=$('sky');
  sky.hidden=!finale;sky.replaceChildren();
@@ -853,6 +965,7 @@ function paintStation(){
  frame.setAttribute('aria-hidden','true');
  frame.innerHTML=marginPapers(i);
  if(finale)sky.append(frame);
+ if(i===4||finale)animatePaper(frame,finale);
 }
 function render(){let w=$('work');w.replaceChildren();$('tabs').replaceChildren();stations.forEach((s,i)=>{let b=el('button',(i+1)+' · '+s.name,i===state.stage?'active':'');if(i===state.stage)b.setAttribute('aria-current','step');b.onclick=()=>{state.stage=i;render();window.scrollTo(0,0)};$('tabs').append(b)});let s=stations[state.stage];document.querySelector('main').classList.toggle('storyOpen',state.stage===5);if(state.stage<5)$('next').textContent=stations[state.stage+1].name+' →';if(state.stage!==5){const stamp=el('div');w.append(stamp,el('div',pick("Station 0","Estación 0")+(state.stage+1)+' / 06','eyebrow'),el('h2',s.name),el('p',s.sub,'muted'))}paintStation();$('exportArea').hidden=state.stage!==5;$('back').disabled=state.stage===0;$('next').hidden=state.stage===5;if(state.stage===0){let p=el('div',undefined,'panel yearPanel'),lab=el('label',pick("Year to reflect on","Año que quiero explorar")),yr=el('select'),years=[...new Set(Object.values(state.sets).flat().map(r=>+r.date.slice(0,4)).concat(state.year))].sort((a,b)=>b-a);for(let y of years){let o=el('option',String(y));o.value=y;yr.append(o)}yr.value=state.year;yr.onchange=()=>{state.year=+yr.value;render()};lab.append(yr);p.append(lab);let g=el('div',undefined,'grid');for(let [label,n] of stats()){let a=el('div',undefined,'stat');a.append(el('div',String(n),'num'),el('div',label),el('small',Object.keys(state.sets).length?pick("Archive records","Registros del archivo"):'','muted'));g.append(a)}p.append(g);if(stats().length)p.append(el('p',pick("Counts reflect the activity in your archive. Your year may include much more.","Las cifras reflejan los datos del archivo. Tu año puede incluir mucho más."),'notice'));else p.append(el('p',pick("Think back to a post, a conversation or something you chose to keep private. What stayed with you?","Piensa en una publicación, una conversación o algo que preferiste guardar. ¿Qué se quedó contigo?"),'muted'));if(state.warning)p.append(el('p',state.warning,'notice'));if(Object.hasOwn(state.sets,'Shares.csv')){let rows=byYear('Shares.csv'),counts=Array.from({length:12},(_,i)=>rows.filter(r=>+r.date.slice(5,7)===i+1).length),max=Math.max(1,...counts),months=el('div',undefined,'months');let dist=el('details',undefined,'helper');dist.append(el('summary',pick("See posts by month","Ver publicaciones por mes")));counts.forEach((n,i)=>{let m=el('div',undefined,'month'),b=el('div',undefined,'bar'),span=el('span');span.style.width=(n/max*100)+'%';b.append(span);m.append(el('span',new Date(2000,i,1).toLocaleDateString(lang,{month:'short'})),b,el('span',n));months.append(m)});dist.append(months);p.append(dist)}w.append(p)}
 if(state.stage===0){for(let [key,label] of [['Shares.csv',pick("Your posts","Mis publicaciones")]]){if(!Object.hasOwn(state.sets,key))continue;let p=el('div',undefined,'panel');p.append(el('h3',label),el('p',pick("Revisit your own words. Mark meaningful entries for your private reflection. Nothing is automatically published.","Vuelve a tus palabras. Marca las publicaciones que te dicen algo hoy. Nada se publica automáticamente."),'notice'));if(key==='Shares.csv'){let guide=el('details',undefined,'panel helper');guide.style.margin='12px 0 20px';guide.style.background='var(--paper)';guide.append(el('summary',pick("How do I choose?","¿Cómo elijo?")),el('p',pick("As you revisit your posts, ask yourself:","Cuando vuelvas a leer tus publicaciones, pregúntate lo siguiente.")));let prompts=el('ul');for(let q of [pick("Which ones express something I genuinely care about?","¿Cuáles expresan algo que realmente me importa?"),pick("Which ones capture a meaningful experience, discovery, or turning point?","¿Cuáles reflejan una experiencia, un descubrimiento o un punto de inflexión?"),pick("Which ones reflect a change in how I think or see the world?","¿Cuáles muestran que ha cambiado mi manera de pensar o de ver el mundo?"),pick("Which ones still resonate with me, regardless of how much attention they received?","¿Cuáles todavía me dicen algo, independientemente de la atención que recibieron?")])prompts.append(el('li',q));guide.append(prompts,el('p',pick("You don't need to choose your most successful posts. Choose the ones that help you understand and tell the story of your year.","Elige las que te ayuden a entender y contar la historia de tu año, aunque hayan tenido poca repercusión.")),el('p',pick("Select as many as you find meaningful, or none. You can revisit your choices later.","Marca todas las que quieras u omite este paso. Puedes cambiar de opinión después."),'notice'));p.append(guide)}let rows=byYear(key).sort((a,b)=>b.date.localeCompare(a.date));if(!rows.length)p.append(el('p',pick("No entries in this year.","No hay publicaciones de este año.")));
@@ -1311,7 +1424,7 @@ function icon(key){
 for(const key of ['undo','reset','prev','forward'])$(key).insertAdjacentHTML('afterbegin',icon(key));
 
 const coverArt='<svg viewBox="0 0 408 240" aria-hidden="true"><path class="fine" stroke-width="3" fill="none" d="M0 237C60 210 132 220 102 198S58 256 188 213"/>'+cutBird()+'</svg>';
-const art=[0,1,2,3].map((n)=>'<svg viewBox="0 0 408 240" aria-hidden="true"><path class="fine" d="M0 202C72 203 180 116 113 123S72 246 225 162Q280 132 330 108" stroke-width="3" fill="none"/><g transform="translate('+(290+n*6)+' 103) scale(.48)">'+cutBird()+'</g></svg>');
+const art=[0,1,2,3].map((n)=>'<svg viewBox="0 0 408 240" aria-hidden="true"><path class="fine" d="M7 192C89 197 154 113 106 117S81 213 184 160Q204 150 222 141" stroke-width="3" fill="none"/><g transform="translate('+(177+n*4)+' '+(44-n*3)+') scale(.535)">'+cutBird()+'</g></svg>');
 const get_labels=()=>({stats:pick("Activity counts","Cifras de actividad"),previous:pick("Previous draft","Borrador anterior"),notice:pick("What surprised me","Lo que me sorprendió"),matter:pick("What I’m proud of","Lo que me llena de orgullo"),values:pick("What mattered","Lo que importó"),thread:pick("The thread I found","El hilo que encontré"),future:pick("What I want to cultivate","Lo que quiero cultivar"),contribution:pick("What I want to give","Lo que quiero aportar"),change:pick("What changed","Lo que cambió"),story:pick("My earlier story","Mi historia anterior"),extra:pick("In my words","En mis palabras")});
 let labels=get_labels();
 const get_paths=()=>([
@@ -1694,7 +1807,7 @@ function tryStation(stage,jump=false){
  {date:'2026-02-02',text:pick("Print number twelve. I finally got that blue right.","Estampa número doce. Por fin conseguí ese azul.")}];
  const comments=[
  {date:'2026-04-12',text:pick("How did you get people to come to that first workshop?","¿Cómo conseguiste que la gente viniera al primer taller?")},
- {date:'2026-05-18',text:pick("Thank you for sharing the rough proofs. I needed to see those.","Gracias por compartir las pruebas. Me hacía falta verlas.")},
+ {date:'2026-05-18',text:pick("Thank you for sharing the rough proofs with our community. I needed to see those.","Gracias por compartir las pruebas con la comunidad. Me hacía falta verlas.")},
  {date:'2026-08-04',text:pick("I have some extra paper at the studio. Would it help?","Me sobra papel en el taller. ¿Te vendría bien?")},
  {date:'2026-10-23',text:pick("What would you tell someone who is afraid of making a mess?","¿Qué le dirías a alguien que teme mancharlo todo?")}];
  const notes={
