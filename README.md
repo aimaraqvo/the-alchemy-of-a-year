@@ -64,6 +64,12 @@ Automatic saving is off by default. You can opt in to local browser storage (Ind
 
 Currently, the app uses no analytics or external AI services. GitHub Pages may record visits as part of its hosting infrastructure. Links to LinkedIn open an external website.
 
+### Optional feedback
+
+You can complete all six stations and export your story without contacting Google. The feedback form connects to Google Apps Script only when you submit it. It sends your comment and the email address you choose to provide, along with a random request ID and a spam check. Your LinkedIn archive, reflection notes, backup and PDF stay out of the submission.
+
+The [feedback script](https://github.com/aimaraqvo/the-alchemy-of-a-year/blob/eb8efd1671ed584e91c202477aa1ad30d470cb48/prueba/feedback/Code.gs) emails your message to Gnomai Lab. It has permission to send mail only. The message is stored in Gnomai’s mailbox. The script temporarily caches request IDs and counters to reduce duplicate submissions and spam. The app keeps feedback out of your PDF and private backup.
+
 ## Built through human–AI collaboration
 
 I didn't want AI to develop an application for me. I wanted to be able to develop one with AI, integrating a capability I had never had before.
@@ -82,7 +88,9 @@ The Alchemy of a Year is an independent project, not affiliated with LinkedIn.
 
 This is a first version, and feedback is welcome. What surprised you? What helped you discover something about your year? What felt confusing or could be simpler?
 
-For technical issues or suggestions, use the repository’s Issues section: https://github.com/aimaraqvo/the-alchemy-of-a-year/issues
+**To write privately to Gnomai Lab**, go to the end of **My Story** and select **Share your thoughts** (**Mi historia → Comparte tu experiencia** in Spanish). Enter your comment, add your email only if you’d like a reply, and select **Send feedback**. You can also use the form in the [fictional example](https://aimaraqvo.github.io/the-alchemy-of-a-year/huellas/?lang=en) without importing any LinkedIn data.
+
+**To report a bug or suggest an improvement publicly**, open a [GitHub issue](https://github.com/aimaraqvo/the-alchemy-of-a-year/issues).
 
 Please never include your LinkedIn archive, private backup, or personal reflections in a public issue.
 
