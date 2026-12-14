@@ -561,6 +561,10 @@ aside{position:sticky;top:12px;min-width:0}
 .sheetFoot{bottom:6%;right:auto}
 .words{position:absolute;left:8%;width:84%;top:14%;height:59%;display:flex;flex-direction:column;justify-content:center}
 .quote{font:normal var(--size,8cqw)/1.14 var(--serif);letter-spacing:-.026em;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
+.passage{display:flex;flex-direction:column;gap:2cqw;flex:none;min-width:0}
+.passageTitle{margin:0;color:var(--accent,currentColor);font:600 3.3cqw/1.25 system-ui,sans-serif;letter-spacing:.045em;overflow-wrap:anywhere}
+.quote{margin:0}
+
 .sheet[data-theme="0"]{background:#174237;color:#fff5de}
 .sheet[data-theme="1"]{background:#f1dbac;color:#4b3522}
 .sheet[data-theme="2"]{background:#96432d;color:#fff7dc}
@@ -1818,7 +1822,7 @@ $('jump').onclick=()=>$('preview').scrollIntoView({block:'start'});
 $('backTop').onclick=()=>$('flow').scrollIntoView();
 
 function passages(){
- return blocks.map(b=>({id:b.id,text:b.text.trim()})).filter(b=>b.text);
+ return blocks.map(b=>({id:b.id,title:labels[b.key]||labels.extra,text:b.text.trim()})).filter(b=>b.text);
 }
 function recapTitle(){return pick("My ","Mi ")+year+pick(" on LinkedIn"," en LinkedIn")}
 function signature(){return $('byline').value.trim()}
@@ -1850,7 +1854,8 @@ function cover(p){
 function sheet(p,i,measure=false){
  if(p.cover)return cover(p);
  const el=document.createElement('section');el.className='sheet';el.dataset.theme=i%4;
- el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><span>'+year+'</span></div><div class="words"><p class="quote"></p></div><div class="sheetFoot">'+number(i+1)+' / '+number(pages.length)+'</div>';
+ el.innerHTML='<div class="sheetTop"><span>The Alchemy of a Year</span><span>'+year+'</span></div><div class="words"><div class="passage"><h2 class="passageTitle"></h2><p class="quote"></p></div></div><div class="sheetFoot">'+number(i+1)+' / '+number(pages.length)+'</div>';
+ el.querySelector('.passageTitle').textContent=p.title||'';
  el.querySelector('.quote').textContent=p.text;
  el.style.setProperty('--size',p.size+'cqw');
  if(!measure)el.insertAdjacentHTML('beforeend','<div class="art">'+art[i%4]+'</div>');
@@ -1859,15 +1864,21 @@ function sheet(p,i,measure=false){
 // Measure typeset text, keep line breaks and split long reflections at word boundaries.
 function paginate(items){
  if(!items.length)return [];
- const test=sheet({text:'',size:5},0,true);
- $('measure').replaceChildren(test);
- const q=test.querySelector('.quote'),box=test.querySelector('.words');
+ const test=sheet({title:'',text:'',size:5},0,true), measure=$('measure');
+ measure.replaceChildren(test);
+ const q=test.querySelector('.quote'), title=test.querySelector('.passageTitle'), content=test.querySelector('.passage'), box=test.querySelector('.words');
+ const screenWidth=$('frame').getBoundingClientRect().width||320;
+ const widths=[Math.max(1,screenWidth),160*96/25.4];
  const fits=(s,size)=>{
-  q.style.fontSize=size+'cqw';q.textContent=s;
-  return q.offsetHeight<=box.offsetHeight*.96;
+  test.style.setProperty('--size',size+'cqw');q.textContent=s;
+  return widths.every(width=>{
+   measure.style.width=width+'px';
+   return content.getBoundingClientRect().height<=box.getBoundingClientRect().height*.94;
+  });
  };
  const result=[];
  for(const item of items){
+  title.textContent=item.title;
   let rest=item.text;
   while(rest){
    let size=[9.4,8,7.2,6.4,5.7,5,4.5].find(z=>rest.length<700&&fits(rest,z));
@@ -1883,11 +1894,11 @@ function paginate(items){
     if(word>low*.55)cut=word;
    }
    if(/[\uD800-\uDBFF]/.test(rest[cut-1]))cut++;
-   result.push({id:item.id,text:rest.slice(0,cut).trimEnd(),size:4.5});
+   result.push({...item,text:rest.slice(0,cut).trimEnd(),size:4.5});
    rest=rest.slice(cut).trimStart();
   }
  }
- $('measure').replaceChildren();return result;
+ measure.replaceChildren();measure.style.removeProperty('width');return result;
 }
 function goTo(id){
  const i=pages.findIndex(p=>p.id===id);
@@ -1960,7 +1971,7 @@ window.addEventListener('beforeprint',printPages);
 window.addEventListener('afterprint',()=>$('print').replaceChildren());
 $('pdf').onclick=()=>{if(pages.length){printPages();window.print()}};
 let screenWidth=innerWidth;
-window.addEventListener('resize',()=>{if(screenWidth!==innerWidth){screenWidth=innerWidth;$('blocks').querySelectorAll('textarea').forEach(resize)}});
+window.addEventListener('resize',()=>{if(screenWidth!==innerWidth){screenWidth=innerWidth;$('blocks').querySelectorAll('textarea').forEach(resize);if(state.stage===5)preview()}});
 return {open,focusStyles,refreshCopy};
 
 })();
