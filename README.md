@@ -6,6 +6,8 @@
 
 Free to use. No account. No tracking by the app. Available in English and Spanish.
 
+![The Alchemy of a Year welcome screen](docs/welcome.webp)
+
 ## About the project
 
 You lived a whole year. Pieces of it found their way onto LinkedIn. Somewhere between your posts and comments, there’s a story waiting to be told.
